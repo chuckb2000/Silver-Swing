@@ -1,0 +1,31 @@
+{
+  "name": "Hill Country (a Barton Creek valley course, Austin, Texas)",
+  "note": "Course theme palette (<= 32 colours; same keys as pnw.json plus F0-F2). Westlake Country Club, Austin: the first Texas course (course chat, 2026-11-21). Warm, slightly yellow summer Bermuda on fairways and tees, a cooler bright green on the greens; a mid olive-green Bermuda rough (F0-F2); dark olive ground under the live oak and juniper woods (G0-G2); out of bounds, the sun-dried lawns and native grass of the hills in dusty olive and straw (L0-L2); bright cream sand; Barton Creek's clear green over limestone (W0-W2); limestone-pale paths and pale stone and stucco buildings. Trees in assets-src/trees_hill_country.py: Texas live oak, cedar elm, Ashe juniper and bald cypress. Shadows are a 35% black overlay on top of these.",
+  "colors": {
+    "G0": "#2b3720", "G1": "#374729", "G2": "#445731", "G3": "#4f7a30",
+    "G4": "#5b8e36", "G5": "#67a03c", "G6": "#74b044", "G7": "#83be4d",
+    "G8": "#8fcc62", "G9": "#b6df8a",
+    "L0": "#6e7746", "L1": "#878c56", "L2": "#a5a46c",
+    "S0": "#d0c19c", "S1": "#efe6ce", "S2": "#fbf7eb",
+    "W0": "#2c6262", "W1": "#3c7c78", "W2": "#78b0a6",
+    "K0": "#2a2825", "K1": "#58544d", "K2": "#8c867a", "K3": "#c3baa6", "K4": "#e3dccc",
+    "B0": "#4a3527", "B1": "#71533c", "B2": "#977455",
+    "R0": "#7d5a48", "WH": "#f6f6f2",
+    "F0": "#4c7130", "F1": "#5a8138", "F2": "#699140"
+  },
+  "lut": {
+    "rough": ["F0", "F1", "F2", "F2"]
+  },
+  "minimap": {
+    "ob": "#878c56", "rough": "#5a8138", "woods": "#374729", "ob_woods": "#374729",
+    "water": "#3c7c78", "ob_water": "#3c7c78", "bunker": "#efe6ce", "ob_sand": "#efe6ce"
+  },
+  "minimap_trees": {
+    "conifer": ["#1b3530", "#335b4f"],
+    "deciduous": ["#27381a", "#435e29"]
+  },
+  "trees": {
+    "conifer": "trees_hill_country:conifer",
+    "deciduous": "trees_hill_country:deciduous"
+  }
+}

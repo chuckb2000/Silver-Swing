@@ -1,0 +1,81 @@
+{
+  "id": "westlake",
+  "name": "Westlake Country Club",
+  "location": "Austin, Travis County, Texas",
+  "state": "TX",
+  "architects": "Dave Bennett (1972, as Lost Creek Country Club); renovated by Lanny Wadkins with Kurt Bowman (2022-23, reopened November 2023)",
+  "theme": "hill_country",
+  "epsg": 32614,
+  "osm_sources": [
+    "raw/overpass.geojson"
+  ],
+  "boundary_name": "Lost Creek Country Club",
+  "dtm": {
+    "path": "raw/usgs_dem_1m_clip.tif",
+    "units": "m",
+    "source": "USGS 3DEP 1 m DEM, project TX_Central_B1_2017, tiles x60y335, x60y336, x61y335, x61y336 (published 2020-03-30), mosaicked and clipped to the world + 100 m by pipeline/intake.py raster; fetched by the GitHub Actions fetch workflow 2026-11-21 (release data-westlake)"
+  },
+  "world": {
+    "x0": 609790,
+    "y0": 3349266,
+    "width": 1536,
+    "height": 2048,
+    "note": "OSM course boundary way/709072895 bbox (1,123 x 1,708 m) + about 120 m of scenery, rounded out to whole 256 m chunks and centred: 1,536 m east-west (206 m each side), 2,048 m north-south (170 m each side)"
+  },
+  "tee_sets": [
+    {
+      "name": "Black",
+      "playable": true,
+      "rating": 74.5,
+      "slope": 144,
+      "total_yd": 6935
+    },
+    {
+      "name": "Gold",
+      "playable": false,
+      "rating": 0,
+      "slope": 0,
+      "total_yd": 6224
+    },
+    {
+      "name": "Silver",
+      "playable": false,
+      "rating": 0,
+      "slope": 0,
+      "total_yd": 5589
+    },
+    {
+      "name": "Violet",
+      "playable": false,
+      "rating": 0,
+      "slope": 0,
+      "total_yd": 4937
+    }
+  ],
+  "default_tee": "Black",
+  "scorecard_source": "The club's course page (invitedclubs.com/clubs/westlake-country-club/golf/golf-course, read 2026-11-21): 18 holes, par 71, 6,935 yd, rating 74.5 / slope 144, yardages for Tee 1-4 per hole (unnamed). Tee names Black / Gold / Silver / Violet from GolfPass (course 15064, read 2026-11-21), whose rows match the club's Tee 1-4 to the yard. GolfPass gives Black 74.9/141 and par 72 (hole 9 par 5), both from the pre-renovation card; the club's par 71 (hole 9 par 4) and 74.5/144 are used. Handicaps are GolfPass's row (unverified: not on the club's page). The ClubCorp card of par 72 / 6,614 yd (Black) is the Lost Creek layout before the 2022-23 renovation.",
+  "penalty_default": "red",
+  "driving_range_is_ob": true,
+  "trees_off_fairways_m": 2,
+  "wind_mph": {
+    "minMph": 1,
+    "maxMph": 9
+  },
+  "attribution": [
+    "Map data \u00a9 OpenStreetMap contributors (ODbL)",
+    "Elevation and trees: U.S. Geological Survey 3D Elevation Program (TX Central B1 2017 lidar)"
+  ],
+  "laz": {
+    "paths": [
+      "raw/laz/westlake_*.laz"
+    ],
+    "classes": [
+      3,
+      4,
+      5
+    ],
+    "units": "m",
+    "source": "USGS 3DEP lidar point cloud TX Central B1 2017 (StratMap 2017 50 cm; tiles 3097423a4, b3, c2, d1 in NAD83(2011) / UTM 14N, metres; flown 2017, published 2019-11-08), classes 2-5 clipped to the world + 100 m by pipeline/intake.py laz, one file per tile; fetched by the GitHub Actions fetch workflow 2026-11-21 (release data-westlake)",
+    "label": "USGS lidar (TX Central B1 2017)"
+  }
+}

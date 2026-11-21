@@ -1,0 +1,38 @@
+{
+ "release": "data-westlake",
+ "note": "Build inputs not kept in git for Westlake Country Club; `make fetch NAME=westlake` puts them in place. In git: raw/overpass.geojson (intake.py osm of westlake_overpass.geojson) and raw/usgs_dem_1m_clip.tif (data/westlake/clip_dem.py of the four 3DEP DEM tiles USGS_one_meter_x6{0,1}y33{5,6}_TX_Central_B1_2017.tif in this release). raw/laz/westlake_<tile>.laz is intake.py laz of each TX Central B1 2017 lidar tile (classes 2-5, clipped to the world + 100 m).",
+ "files": [
+  {
+   "asset": "USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097423a4_LAS_2019.laz",
+   "sha256": "91f4a41e5977b2d08e1306c8bf260732c48513c2f2c806ee8e7c10e46fe20645",
+   "run": "python3 pipeline/intake.py laz westlake {file} --classes 2,3,4,5 --out raw/laz/westlake_3097423a4.laz",
+   "outputs": {
+    "raw/laz/westlake_3097423a4.laz": "95ac044a38eb3a167a298711da1f70ddf871783e3bbf0725b400aee62e39fe88"
+   }
+  },
+  {
+   "asset": "USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097423b3_LAS_2019.laz",
+   "sha256": "8b15d7757b0f425eda6f609f4d2a621f862126b6d3f9cb66e16506acb99df432",
+   "run": "python3 pipeline/intake.py laz westlake {file} --classes 2,3,4,5 --out raw/laz/westlake_3097423b3.laz",
+   "outputs": {
+    "raw/laz/westlake_3097423b3.laz": "811bf86f37f3820ab35d7cddb0ddc8147838e70bae34e4c48167575104b754a4"
+   }
+  },
+  {
+   "asset": "USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097423c2_LAS_2019.laz",
+   "sha256": "fc4a833f622962d403e89e196ba312ff8a93d6d4bb70b60e980ecadccfded052",
+   "run": "python3 pipeline/intake.py laz westlake {file} --classes 2,3,4,5 --out raw/laz/westlake_3097423c2.laz",
+   "outputs": {
+    "raw/laz/westlake_3097423c2.laz": "be4e95338b27951b3f95a6ce124a0b4fcaf59c5eaa940ca35b57e8dec2db889f"
+   }
+  },
+  {
+   "asset": "USGS_LPC_TX_Central_B1_2017_stratmap17_50cm_3097423d1_LAS_2019.laz",
+   "sha256": "3699455faf20dd5ab34e805768824004aaef171785f4941d8453bc9230ac92f6",
+   "run": "python3 pipeline/intake.py laz westlake {file} --classes 2,3,4,5 --out raw/laz/westlake_3097423d1.laz",
+   "outputs": {
+    "raw/laz/westlake_3097423d1.laz": "c6c82646fe05edb2c1de0a27a3b7023253f8df273e2b79c650c5b38b80cce842"
+   }
+  }
+ ]
+}

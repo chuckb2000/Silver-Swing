@@ -1,0 +1,109 @@
+{
+ "note": "Edits to the OSM layout for Westlake Country Club; built into edited/course.geojson by pipeline/merge_edits.py.",
+ "drop": [
+  {
+   "osm": "w31820623",
+   "reason": "Barton Creek Fazio Foothills' course polygon (the neighbouring club): not this course's OB line"
+  },
+  {
+   "osm": "w709072894",
+   "reason": "Barton Creek Crenshaw Cliffside's course polygon (the neighbouring club): not this course's OB line"
+  },
+  {
+   "osm": "w709285618",
+   "reason": "Barton Creek's hole line (Foothills - 1): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w709501459",
+   "reason": "Barton Creek's hole line (Foothills - 2): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w709676031",
+   "reason": "Barton Creek's hole line (Foothills - 3): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w709689865",
+   "reason": "Barton Creek's hole line (Foothills - 4): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w709823980",
+   "reason": "Barton Creek's hole line (Foothills - 8): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w710068268",
+   "reason": "Barton Creek's hole line (Foothills - 9): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711119893",
+   "reason": "Barton Creek's hole line (Cliffside - 1): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711144419",
+   "reason": "Barton Creek's hole line (Cliffside - 2): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711158008",
+   "reason": "Barton Creek's hole line (Cliffside - 3): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711174759",
+   "reason": "Barton Creek's hole line (Cliffside - 4): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711343921",
+   "reason": "Barton Creek's hole line (Cliffside - 5): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711493874",
+   "reason": "Barton Creek's hole line (Cliffside - 6): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711522240",
+   "reason": "Barton Creek's hole line (Cliffside - 7): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711547924",
+   "reason": "Barton Creek's hole line (Cliffside - 8): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711548512",
+   "reason": "Barton Creek's hole line (Cliffside - 9): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711549759",
+   "reason": "Barton Creek's hole line (Cliffside - 10): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711550261",
+   "reason": "Barton Creek's hole line (Cliffside - 11): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711551339",
+   "reason": "Barton Creek's hole line (Cliffside - 12): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711701481",
+   "reason": "Barton Creek's hole line (Cliffside - 13): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711709892",
+   "reason": "Barton Creek's hole line (Cliffside - 14): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711808430",
+   "reason": "Barton Creek's hole line (Cliffside - 15): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711839045",
+   "reason": "Barton Creek's hole line (Cliffside - 16): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711850947",
+   "reason": "Barton Creek's hole line (Cliffside - 17): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  },
+  {
+   "osm": "w711867995",
+   "reason": "Barton Creek's hole line (Cliffside - 18): the neighbouring club, outside the boundary; its non-numeric ref stops s03"
+  }
+ ]
+}
