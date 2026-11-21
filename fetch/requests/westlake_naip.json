@@ -32,6 +32,22 @@
   {
    "name": "tnris_collection_naip2024.json",
    "url": "https://api.tnris.org/api/v1/collections/7e795b90-d89d-42a0-8bc9-4a7ef9b99e93"
+  },
+  {
+   "name": "esri_naip_service.json",
+   "url": "https://naip.imagery1.arcgis.com/arcgis/rest/services/NAIP/ImageServer?f=pjson"
+  },
+  {
+   "name": "esri_naip_catalog.json",
+   "url": "https://naip.imagery1.arcgis.com/arcgis/rest/services/NAIP/ImageServer/query?geometry=-97.851%2C30.279&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json"
+  },
+  {
+   "name": "westlake_esrinaip_n.jpg",
+   "url": "https://naip.imagery1.arcgis.com/arcgis/rest/services/NAIP/ImageServer/exportImage?bbox=609690%2C3350290%2C611426%2C3351414&bboxSR=32614&imageSR=32614&size=3472%2C2248&format=jpg&f=image"
+  },
+  {
+   "name": "westlake_esrinaip_s.jpg",
+   "url": "https://naip.imagery1.arcgis.com/arcgis/rest/services/NAIP/ImageServer/exportImage?bbox=609690%2C3349166%2C611426%2C3350290&bboxSR=32614&imageSR=32614&size=3472%2C2248&format=jpg&f=image"
   }
  ]
 }
