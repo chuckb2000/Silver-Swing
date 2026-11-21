@@ -14,12 +14,12 @@
    "tnm": {
     "dataset": "dem1m",
     "bbox": [
-     -97.865,
-     30.255,
-     -97.825,
-     30.29
+     -97.8586,
+     30.27,
+     -97.8424,
+     30.2886
     ],
-    "list": true
+    "only": "TX_Central_B1_2017"
    }
   },
   {
@@ -27,12 +27,12 @@
    "tnm": {
     "dataset": "lpc",
     "bbox": [
-     -97.865,
-     30.255,
-     -97.825,
-     30.29
+     -97.8586,
+     30.27,
+     -97.8424,
+     30.2886
     ],
-    "list": true
+    "only": "TX_Central_B1_2017"
    }
   },
   {
@@ -64,26 +64,6 @@
    "overpass": "[out:json][timeout:300][bbox:30.268,-97.860,30.290,-97.841];\n(\n  nwr[\"golf\"];\n  nwr[\"leisure\"=\"golf_course\"];\n  nwr[\"natural\"=\"water\"];\n);\nout meta geom;"
   },
   {
-   "name": "apfo_conus_prime.json",
-   "url": "https://gis.apfo.usda.gov/arcgis/rest/services/NAIP/USDA_CONUS_PRIME/ImageServer?f=pjson"
-  },
-  {
-   "name": "apfo_naip_folder.json",
-   "url": "https://gis.apfo.usda.gov/arcgis/rest/services/NAIP?f=pjson"
-  },
-  {
-   "name": "apfo_conus_prime_catalog.json",
-   "url": "https://gis.apfo.usda.gov/arcgis/rest/services/NAIP/USDA_CONUS_PRIME/ImageServer/query?geometry=-97.851%2C30.279&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json"
-  },
-  {
-   "name": "westlake_apfo_n.tif",
-   "url": "https://gis.apfo.usda.gov/arcgis/rest/services/NAIP/USDA_CONUS_PRIME/ImageServer/exportImage?bbox=609690%2C3350290%2C611426%2C3351414&bboxSR=32614&imageSR=32614&size=3472%2C2248&format=tiff&pixelType=U8&interpolation=RSP_BilinearInterpolation&f=image"
-  },
-  {
-   "name": "westlake_apfo_s.tif",
-   "url": "https://gis.apfo.usda.gov/arcgis/rest/services/NAIP/USDA_CONUS_PRIME/ImageServer/exportImage?bbox=609690%2C3349166%2C611426%2C3350290&bboxSR=32614&imageSR=32614&size=3472%2C2248&format=tiff&pixelType=U8&interpolation=RSP_BilinearInterpolation&f=image"
-  },
-  {
    "name": "txgio_stratmap_folder.json",
    "url": "https://imagery.geographic.texas.gov/server/rest/services/StratMap?f=pjson"
   },
@@ -98,6 +78,14 @@
   {
    "name": "tnris_collection_2021.json",
    "url": "https://api.tnris.org/api/v1/collections/447db89a-58ee-4a1b-a61f-b918af2fb0bb"
+  },
+  {
+   "name": "m_3009742_sw_14_060_20220611.tif",
+   "url": "https://naipeuwest.blob.core.windows.net/naip/v002/tx/2022/tx_060cm_2022/30097/m_3009742_sw_14_060_20220611.tif"
+  },
+  {
+   "name": "tnris_collections.json",
+   "url": "https://api.tnris.org/api/v1/collections/?limit=3000"
   }
  ]
 }
