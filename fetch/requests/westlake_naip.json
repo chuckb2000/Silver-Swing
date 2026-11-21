@@ -24,6 +24,14 @@
   {
    "name": "westlake_usgsnaip_s.jpg",
    "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=609690%2C3349166%2C611426%2C3350290&bboxSR=32614&imageSR=32614&size=3472%2C2248&format=jpg&f=image"
+  },
+  {
+   "name": "tnris_resources_naip2024.json",
+   "url": "https://api.tnris.org/api/v1/resources/?collection_id=7e795b90-d89d-42a0-8bc9-4a7ef9b99e93&limit=10000"
+  },
+  {
+   "name": "tnris_collection_naip2024.json",
+   "url": "https://api.tnris.org/api/v1/collections/7e795b90-d89d-42a0-8bc9-4a7ef9b99e93"
   }
  ]
 }
