@@ -38,6 +38,38 @@
   {
    "name": "westlake_naip_stac.json",
    "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=naip&bbox=-97.865,30.255,-97.825,30.29&limit=50"
+  },
+  {
+   "name": "txgio_naip_services.json",
+   "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP?f=pjson"
+  },
+  {
+   "name": "txgio_imagery_root.json",
+   "url": "https://imagery.geographic.texas.gov/server/rest/services?f=pjson"
+  },
+  {
+   "name": "txgio_lidar_index_service.json",
+   "url": "https://feature.geographic.texas.gov/arcgis/rest/services/Status_Maps/Lidar_Index_Public/FeatureServer?f=pjson"
+  },
+  {
+   "name": "txgio_lidar_index_q0.json",
+   "url": "https://feature.geographic.texas.gov/arcgis/rest/services/Status_Maps/Lidar_Index_Public/FeatureServer/0/query?geometry=-97.858%2C30.270%2C-97.843%2C30.289&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=false&f=json"
+  },
+  {
+   "name": "txgio_lidar_active.json",
+   "url": "https://feature.geographic.texas.gov/arcgis/rest/services/Status_Maps/Lidar_Active_Projects/MapServer?f=pjson"
+  },
+  {
+   "name": "westlake_naip24_n.tif",
+   "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP24_NCCIR_60cm/ImageServer/exportImage?bbox=609690%2C3350290%2C611426%2C3351414&bboxSR=32614&imageSR=32614&size=3472%2C2248&format=tiff&pixelType=U8&interpolation=RSP_BilinearInterpolation&f=image"
+  },
+  {
+   "name": "westlake_naip24_s.tif",
+   "url": "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP24_NCCIR_60cm/ImageServer/exportImage?bbox=609690%2C3349166%2C611426%2C3350290&bboxSR=32614&imageSR=32614&size=3472%2C2248&format=tiff&pixelType=U8&interpolation=RSP_BilinearInterpolation&f=image"
+  },
+  {
+   "name": "westlake_overpass_meta.geojson",
+   "overpass": "[out:json][timeout:300][bbox:30.268,-97.860,30.290,-97.841];\n(\n  nwr[\"golf\"];\n  nwr[\"leisure\"=\"golf_course\"];\n  nwr[\"natural\"=\"water\"];\n);\nout meta geom;"
   }
  ]
 }
