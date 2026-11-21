@@ -1,0 +1,43 @@
+{
+ "items": [
+  {
+   "name": "westlake_overpass.geojson",
+   "osm_box": [
+    30.255,
+    -97.865,
+    30.29,
+    -97.825
+   ]
+  },
+  {
+   "name": "westlake_dem1m",
+   "tnm": {
+    "dataset": "dem1m",
+    "bbox": [
+     -97.865,
+     30.255,
+     -97.825,
+     30.29
+    ],
+    "list": true
+   }
+  },
+  {
+   "name": "westlake_lpc",
+   "tnm": {
+    "dataset": "lpc",
+    "bbox": [
+     -97.865,
+     30.255,
+     -97.825,
+     30.29
+    ],
+    "list": true
+   }
+  },
+  {
+   "name": "westlake_naip_stac.json",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=naip&bbox=-97.865,30.255,-97.825,30.29&limit=50"
+  }
+ ]
+}
