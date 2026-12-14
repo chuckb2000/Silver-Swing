@@ -6,23 +6,23 @@ Measured from the centre of the assigned tee polygon, through the golf=hole line
 
 | hole | par | tee set | card yd | measured yd | diff yd | diff % | status | adjusted yd | adj. diff % | adj. status |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 4 | Blue | 362 | 362.3 | +0.3 | +0.1% | pass | 362.3 | +0.1% | pass |
-| 1 | 4 | White | 340 | 339.6 | -0.4 | -0.1% | pass | 339.6 | -0.1% | pass |
-| 2 | 3 | Blue | 162 | 161.5 | -0.5 | -0.3% | pass | 161.5 | -0.3% | pass |
-| 2 | 3 | White | 135 | 134.8 | -0.2 | -0.2% | pass | 134.8 | -0.2% | pass |
-| 3 | 4 | Blue | 326 | 325.7 | -0.3 | -0.1% | pass | 325.7 | -0.1% | pass |
-| 3 | 4 | White | 301 | 301.0 | +0.0 | +0.0% | pass | 301.0 | +0.0% | pass |
-| 4 | 5 | Blue | 523 | 523.1 | +0.1 | +0.0% | pass | 523.1 | +0.0% | pass |
-| 4 | 5 | White | 489 | 488.8 | -0.2 | -0.0% | pass | 488.8 | -0.0% | pass |
+| 1 | 4 | Blue | 366 | 365.5 | -0.5 | -0.1% | pass | 365.5 | -0.1% | pass |
+| 1 | 4 | White | 341 | 341.1 | +0.1 | +0.0% | pass | 341.1 | +0.0% | pass |
+| 2 | 3 | Blue | 161 | 161.5 | +0.5 | +0.3% | pass | 161.5 | +0.3% | pass |
+| 2 | 3 | White | 135 | 135.3 | +0.3 | +0.3% | pass | 135.3 | +0.3% | pass |
+| 3 | 4 | Blue | 325 | 323.9 | -1.1 | -0.3% | pass | 323.9 | -0.3% | pass |
+| 3 | 4 | White | 301 | 301.1 | +0.1 | +0.0% | pass | 301.1 | +0.0% | pass |
+| 4 | 5 | Blue | 523 | 523.0 | +0.0 | +0.0% | pass | 523.0 | +0.0% | pass |
+| 4 | 5 | White | 489 | 489.1 | +0.1 | +0.0% | pass | 489.1 | +0.0% | pass |
 | 5 | 3 | Blue | 203 | 203.3 | +0.3 | +0.2% | pass | 203.3 | +0.2% | pass |
-| 5 | 3 | White | 157 | 157.0 | +0.0 | +0.0% | pass | 157.0 | +0.0% | pass |
-| 6 | 4 | Blue | 438 | 437.9 | -0.1 | -0.0% | pass | 437.9 | -0.0% | pass |
-| 6 | 4 | White | 406 | 405.8 | -0.2 | -0.0% | pass | 405.8 | -0.0% | pass |
-| 7 | 4 | Blue | 362 | 362.4 | +0.4 | +0.1% | pass | 362.4 | +0.1% | pass |
-| 7 | 4 | White | 339 | 338.6 | -0.4 | -0.1% | pass | 338.6 | -0.1% | pass |
-| 8 | 3 | Blue | 143 | 142.6 | -0.4 | -0.3% | pass | 142.6 | -0.3% | pass |
-| 8 | 3 | White | 120 | 119.9 | -0.1 | -0.1% | pass | 119.9 | -0.1% | pass |
-| **total** | 60 | | **4806** | **4804** | -2 | -0.0% | | **4804** | -0.0% | |
+| 5 | 3 | White | 156 | 156.3 | +0.3 | +0.2% | pass | 156.3 | +0.2% | pass |
+| 6 | 4 | Blue | 442 | 441.8 | -0.2 | -0.0% | pass | 441.8 | -0.0% | pass |
+| 6 | 4 | White | 407 | 406.9 | -0.1 | -0.0% | pass | 406.9 | -0.0% | pass |
+| 7 | 4 | Blue | 361 | 361.3 | +0.3 | +0.1% | pass | 361.3 | +0.1% | pass |
+| 7 | 4 | White | 339 | 339.3 | +0.3 | +0.1% | pass | 339.3 | +0.1% | pass |
+| 8 | 3 | Blue | 141 | 141.2 | +0.2 | +0.2% | pass | 141.2 | +0.2% | pass |
+| 8 | 3 | White | 119 | 118.8 | -0.2 | -0.1% | pass | 118.8 | -0.1% | pass |
+| **total** | 60 | | **4809** | **4809** | +0 | +0.0% | | **4809** | +0.0% | |
 
 ## Open items
 
@@ -56,8 +56,8 @@ are the drawing's two boxes per hole (Blue = the farther one), not open question
 
 ## Tree detection (made-up trees)
 
-- 1306 trees detected in the world extent (379 inside the course), 270 conifers / 1036 deciduous; median height 18.4 m, max 24.0 m.
-- Dropped: 0 tops on building footprints, 0 over the lake, 1 tiny crowns.
+- 1318 trees detected in the world extent (386 inside the course), 288 conifers / 1030 deciduous; median height 18.3 m, max 24.0 m.
+- Dropped: 0 tops on building footprints, 0 over the lake, 0 tiny crowns.
 - Dropped on playing surfaces (spec 5.4): 0 -> 
 - OSM natural=tree points matched by a detected tree within 4 m: 0 of 0.
 - Conifer vs deciduous is inferred from crown shape only (no leaf-off imagery); see build/trees_preview.png.
@@ -66,14 +66,14 @@ are the drawing's two boxes per hole (Blue = the farther one), not open question
 
 | green | hole | fitted tilt % | used tilt % | bumps | max slope % | max slope within 3 m of pin % |
 |---|---|---|---|---|---|---|
-| w1002 | 1 | 5.9 | 2.5 | 2 | 4.2 | 1.5 |
+| w1002 | 1 | 5.5 | 2.5 | 2 | 4.4 | 1.5 |
 | w1003 | 2 | 3.2 | 2.5 | 1 | 3.8 | 1.5 |
-| w1004 | 3 | 4.3 | 2.5 | 2 | 4.8 | 1.5 |
+| w1004 | 3 | 4.4 | 2.5 | 2 | 4.9 | 1.5 |
 | w1005 | 4 | 1.3 | 1.3 | 2 | 2.6 | 1.3 |
-| w1006 | 5 | 4.2 | 2.5 | 0 | 27.4 | 2.3 |
-| w1007 | 6 | 3.7 | 2.5 | 2 | 4.3 | 1.5 |
-| w1008 | 7 | 4.2 | 2.5 | 2 | 4.2 | 1.5 |
-| w1009 | 8 | 2.5 | 2.5 | 2 | 4.2 | 1.5 |
+| w1006 | 5 | 4.2 | 2.5 | 0 | 27.4 | 2.4 |
+| w1007 | 6 | 4.1 | 2.5 | 2 | 4.4 | 1.5 |
+| w1008 | 7 | 4.2 | 2.5 | 2 | 4.3 | 1.5 |
+| w1009 | 8 | 2.9 | 2.5 | 2 | 5.2 | 1.5 |
 
 - Hole 5: two-tiered green (the drawing's two-lobed green with hatch marks between: the south lobe 0.6 m below the north one, where the flag is (the drawn flag is the pin)): step 0.60 m over 3.0 m along the line of play, upper tier on the right; measured 0.41 m between points 4 m either side. The max slope above is the step itself, by design.
 

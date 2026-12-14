@@ -706,7 +706,8 @@ DECISIONS.md with the reason.
 
 -   **A private course from a drawing (design chat, 2026-12-14):** branch `design/mysample1`,
     unmerged: mysample1, the developer's hand-drawn eight holes (par 30, about 2,500 yd), traced
-    from a photo and built by the pipeline (`data/mysample1/make_mysample1.py`). Not listed; the
+    from a photo along the centre of the pen lines (`pipeline/sketch_trace.py`, seeds in
+    `data/mysample1/sketch/seeds.json`) and built by the pipeline (`data/mysample1/make_mysample1.py`). Not listed; the
     code "sketch" in bonus mode opens it on a device (`src/data/privateCourses.ts`, course_config
     and course.json `private`); its rounds, eagles and hole-outs go on no board. DECISIONS.md
     "A private course from a drawing"; docs/courses/mysample1.md.

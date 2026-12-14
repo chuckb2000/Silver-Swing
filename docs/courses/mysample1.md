@@ -6,11 +6,14 @@ Course id: `mysample1` (data folder `data/mysample1/`), branch `design/mysample1
 
 Built 2026-12-14 in the design chat from a photo of the developer's own drawing of an
 eight-hole course on lined paper. A private course: not on the course list, opened in bonus
-mode with the code the developer chose ("sketch"), and none of its rounds, eagles or
-hole-outs go on a leaderboard (DECISIONS.md "A private course from a drawing"). The photo
-was straightened and the drawn shapes traced (`data/mysample1/sketch/shapes.json`, page
-pixels); `make_mysample1.py` turns them into the usual raw inputs (an Overpass-style GeoJSON,
-a made-up DTM and CHM, the card) and the pipeline does the rest. All 16 hole and tee-set
+mode with the code "sketch", and none of its rounds, eagles or hole-outs go on a
+leaderboard (DECISIONS.md "A private course from a drawing"). The photo was straightened
+and `pipeline/sketch_trace.py` traces the drawn shapes along the centre of the pen lines
+(`sketch/seeds.json` says which shape is what; out: `sketch/shapes.json`, page pixels);
+`make_mysample1.py` turns them into the usual raw inputs (an Overpass-style GeoJSON, a
+made-up DTM and CHM, the card) and the pipeline does the rest. Rebuild:
+`python3 pipeline/sketch_trace.py mysample1 && python3 data/mysample1/make_mysample1.py &&
+make course NAME=mysample1`. All 16 hole and tee-set
 measurements pass (they are the card). Every-course checks (`course_play.test.ts`, which
 also runs on private courses) and `private_course.test.ts` pass.
 
@@ -26,7 +29,7 @@ also runs on private courses) and `private_course.test.ts` pass.
     (`sketch/shapes.json`); everything else is made up by `make_mysample1.py`.
 -   **Water:** the creek, a red penalty area on the page; past the page edges it is plain
     water (out of bounds). Out of bounds is the edge of the page.
--   **Trees:** 1,306 made-up trees (379 on the page): clumps between the holes, a line along
+-   **Trees:** 1,318 made-up trees (386 on the page): clumps between the holes, a line along
     both banks of the creek, woods round the page; none within 16 m of a line of play,
     7 m of a fairway, 12 m of a green. About a fifth conifers.
 
@@ -38,8 +41,8 @@ Made up from the drawing (pars the developer chose; yards measured at the chosen
 |---|---|---|---|---|---|---|---|---|---|
 | Par | 4 | 3 | 4 | 5 | 3 | 4 | 4 | 3 | 30 |
 | HCP | 4 | 7 | 5 | 1 | 6 | 2 | 3 | 8 | |
-| Blue | 362 | 162 | 326 | 523 | 203 | 438 | 362 | 143 | 2,519 |
-| White | 340 | 135 | 301 | 489 | 157 | 406 | 339 | 120 | 2,287 |
+| Blue | 366 | 161 | 325 | 523 | 203 | 442 | 361 | 141 | 2,522 |
+| White | 341 | 135 | 301 | 489 | 156 | 407 | 339 | 119 | 2,287 |
 
 No ratings: "not rated".
 
@@ -54,8 +57,10 @@ Blue, the longer set (each hole's box farther from its green).
     two-lobed green, 6 north over the creek, 7 south over the creek, 8 west to the green
     by the creek); about 2,500 yd at par 30; parkland; the name mysample1; a code in
     bonus mode, off every leaderboard.
--   2026-12-14: green 2's top lobe was missing from the first trace (fixed); green 6
-    checked again after its flag spike and the bunker hook were taken out.
+-   2026-12-14: the first trace (shapes filled as blobs, then smoothed) did not look like the
+    drawing - green 6 where it meets its fairway, green 8 and its bunker, hole 1's bunkers
+    and fairway ("you need a better tracing system"). Retraced with `pipeline/sketch_trace.py`,
+    which follows the centre of each pen line; checked shape by shape against the photo.
 
 ## New pipeline keys or theme
 
@@ -76,7 +81,12 @@ Blue, the longer set (each hole's box farther from its green).
 
 ## Lessons
 
--   Tracing a photo: keep only the dark pen cores (the paper's ruled lines are lighter), seal
-    faint outlines with thicker walls and grow back, fill bunkers from their own ring (the
-    stipple splits a flood fill), and cut flag poles and neighbours' strokes off with an
-    opening. Check the overlay against the drawing before building.
+-   Fill-and-smooth tracing (flood fills on thickened ink, then openings and closings to tidy
+    up) moves edges and swaps area between touching shapes; trace along the pen's centre line
+    instead (`pipeline/sketch_trace.py`) and check every shape on a photo-beside-trace sheet
+    (`data/<id>/build/sketch/`).
+-   Ruled lines: take off the darkness of long, straight, level lines only where it is about
+    the pixel's own (pen crossing a ruled line is darker and stays); how dark a ruled line looks
+    depends on the light on the page.
+-   A long shape cut into pieces by marks (stipple, wave marks in the creek) is best given a
+    path down its middle in `seeds.json`; hatching that touches an outline is erased there.

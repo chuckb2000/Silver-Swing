@@ -1,0 +1,775 @@
+{
+ "_about": "What each shape on the drawing is, for pipeline/sketch_trace.py (page pixels of sketch.jpg, y down). Seeds sit inside a shape; a path runs down the middle of a long one.",
+ "page_px": [
+  1100,
+  1510
+ ],
+ "shapes": {
+  "green1": {
+   "kind": "green",
+   "hole": 1,
+   "seeds": [
+    [
+     250,
+     550
+    ]
+   ]
+  },
+  "green2": {
+   "kind": "green",
+   "hole": 2,
+   "seeds": [
+    [
+     300,
+     250
+    ]
+   ]
+  },
+  "green3": {
+   "kind": "green",
+   "hole": 3,
+   "seeds": [
+    [
+     880,
+     340
+    ]
+   ]
+  },
+  "green4": {
+   "kind": "green",
+   "hole": 4,
+   "seeds": [
+    [
+     960,
+     1320
+    ]
+   ]
+  },
+  "green5": {
+   "kind": "green",
+   "hole": 5,
+   "seeds": [
+    [
+     570,
+     1390
+    ],
+    [
+     480,
+     1440
+    ]
+   ]
+  },
+  "green6": {
+   "kind": "green",
+   "hole": 6,
+   "seeds": [
+    [
+     350,
+     350
+    ]
+   ]
+  },
+  "green7": {
+   "kind": "green",
+   "hole": 7,
+   "seeds": [
+    [
+     580,
+     1120
+    ]
+   ]
+  },
+  "green8": {
+   "kind": "green",
+   "hole": 8,
+   "seeds": [
+    [
+     370,
+     1200
+    ]
+   ]
+  },
+  "approach7": {
+   "kind": "fairway",
+   "hole": 7,
+   "seeds": [
+    [
+     660,
+     1020
+    ]
+   ]
+  },
+  "fw1": {
+   "kind": "fairway",
+   "hole": 1,
+   "seeds": [
+    [
+     140,
+     1000
+    ]
+   ]
+  },
+  "fw6a": {
+   "kind": "fairway",
+   "hole": 6,
+   "seeds": [
+    [
+     420,
+     500
+    ]
+   ]
+  },
+  "fw7": {
+   "kind": "fairway",
+   "hole": 7,
+   "seeds": [
+    [
+     680,
+     600
+    ]
+   ]
+  },
+  "fw4a": {
+   "kind": "fairway",
+   "hole": 4,
+   "seeds": [
+    [
+     920,
+     600
+    ]
+   ]
+  },
+  "fw6b": {
+   "kind": "fairway",
+   "hole": 6,
+   "seeds": [
+    [
+     380,
+     920
+    ]
+   ]
+  },
+  "fw4b": {
+   "kind": "fairway",
+   "hole": 4,
+   "seeds": [
+    [
+     840,
+     1040
+    ]
+   ]
+  },
+  "fw3": {
+   "kind": "fairway",
+   "hole": 3,
+   "seeds": [
+    [
+     600,
+     90
+    ]
+   ]
+  },
+  "b2": {
+   "kind": "bunker",
+   "hole": 2,
+   "seeds": [
+    [
+     224,
+     230
+    ]
+   ]
+  },
+  "b6a": {
+   "kind": "bunker",
+   "hole": 6,
+   "seeds": [
+    [
+     476,
+     324
+    ]
+   ]
+  },
+  "b6b": {
+   "kind": "bunker",
+   "hole": 6,
+   "seeds": [
+    [
+     380,
+     416
+    ]
+   ],
+   "path": [
+    [
+     392,
+     393
+    ],
+    [
+     381,
+     417
+    ],
+    [
+     373,
+     432
+    ]
+   ]
+  },
+  "b1g": {
+   "kind": "bunker",
+   "hole": 1,
+   "seeds": [
+    [
+     204,
+     596
+    ]
+   ]
+  },
+  "b3a": {
+   "kind": "bunker",
+   "hole": 3,
+   "seeds": [
+    [
+     840,
+     164
+    ]
+   ]
+  },
+  "b3pot": {
+   "kind": "bunker",
+   "hole": 3,
+   "seeds": [
+    [
+     764,
+     250
+    ]
+   ]
+  },
+  "b7": {
+   "kind": "bunker",
+   "hole": 7,
+   "seeds": [
+    [
+     644,
+     620
+    ]
+   ],
+   "path": [
+    [
+     590,
+     525
+    ],
+    [
+     606,
+     545
+    ],
+    [
+     618,
+     560
+    ],
+    [
+     632,
+     575
+    ],
+    [
+     639,
+     605
+    ],
+    [
+     645,
+     635
+    ],
+    [
+     647,
+     665
+    ],
+    [
+     651,
+     680
+    ],
+    [
+     647,
+     695
+    ],
+    [
+     643,
+     710
+    ]
+   ]
+  },
+  "b1a": {
+   "kind": "bunker",
+   "hole": 1,
+   "seeds": [
+    [
+     150,
+     760
+    ]
+   ]
+  },
+  "b1b": {
+   "kind": "bunker",
+   "hole": 1,
+   "seeds": [
+    [
+     232,
+     885
+    ],
+    [
+     216,
+     886
+    ],
+    [
+     216,
+     912
+    ]
+   ]
+  },
+  "b6c": {
+   "kind": "bunker",
+   "hole": 6,
+   "seeds": [
+    [
+     380,
+     830
+    ]
+   ]
+  },
+  "b6d": {
+   "kind": "bunker",
+   "hole": 6,
+   "seeds": [
+    [
+     440,
+     820
+    ]
+   ]
+  },
+  "b8": {
+   "kind": "bunker",
+   "hole": 8,
+   "seeds": [
+    [
+     430,
+     1220
+    ]
+   ]
+  },
+  "b4a": {
+   "kind": "bunker",
+   "hole": 4,
+   "seeds": [
+    [
+     980,
+     1200
+    ]
+   ]
+  },
+  "b4b": {
+   "kind": "bunker",
+   "hole": 4,
+   "seeds": [
+    [
+     874,
+     1370
+    ]
+   ]
+  },
+  "b5a": {
+   "kind": "bunker",
+   "hole": 5,
+   "seeds": [
+    [
+     424,
+     1420
+    ]
+   ]
+  },
+  "b5b": {
+   "kind": "bunker",
+   "hole": 5,
+   "seeds": [
+    [
+     594,
+     1400
+    ]
+   ]
+  },
+  "t1a": {
+   "kind": "tee",
+   "hole": 1,
+   "seeds": [
+    [
+     104,
+     1380
+    ]
+   ]
+  },
+  "t1b": {
+   "kind": "tee",
+   "hole": 1,
+   "seeds": [
+    [
+     110,
+     1444
+    ]
+   ],
+   "path": [
+    [
+     110,
+     1428
+    ],
+    [
+     110,
+     1472
+    ]
+   ]
+  },
+  "t2a": {
+   "kind": "tee",
+   "hole": 2,
+   "seeds": [
+    [
+     130,
+     524
+    ]
+   ]
+  },
+  "t2b": {
+   "kind": "tee",
+   "hole": 2,
+   "seeds": [
+    [
+     94,
+     584
+    ]
+   ]
+  },
+  "t3a": {
+   "kind": "tee",
+   "hole": 3,
+   "seeds": [
+    [
+     144,
+     36
+    ]
+   ]
+  },
+  "t3b": {
+   "kind": "tee",
+   "hole": 3,
+   "seeds": [
+    [
+     220,
+     40
+    ]
+   ]
+  },
+  "t4a": {
+   "kind": "tee",
+   "hole": 4,
+   "seeds": [
+    [
+     1040,
+     90
+    ]
+   ]
+  },
+  "t4b": {
+   "kind": "tee",
+   "hole": 4,
+   "seeds": [
+    [
+     1040,
+     176
+    ]
+   ]
+  },
+  "t5a": {
+   "kind": "tee",
+   "hole": 5,
+   "seeds": [
+    [
+     920,
+     1470
+    ]
+   ]
+  },
+  "t5b": {
+   "kind": "tee",
+   "hole": 5,
+   "seeds": [
+    [
+     1010,
+     1470
+    ]
+   ]
+  },
+  "t6a": {
+   "kind": "tee",
+   "hole": 6,
+   "seeds": [
+    [
+     310,
+     1360
+    ]
+   ]
+  },
+  "t6b": {
+   "kind": "tee",
+   "hole": 6,
+   "seeds": [
+    [
+     314,
+     1430
+    ]
+   ]
+  },
+  "t7a": {
+   "kind": "tee",
+   "hole": 7,
+   "seeds": [
+    [
+     570,
+     186
+    ]
+   ]
+  },
+  "t7b": {
+   "kind": "tee",
+   "hole": 7,
+   "seeds": [
+    [
+     580,
+     256
+    ]
+   ]
+  },
+  "t8a": {
+   "kind": "tee",
+   "hole": 8,
+   "seeds": [
+    [
+     676,
+     1264
+    ]
+   ]
+  },
+  "t8b": {
+   "kind": "tee",
+   "hole": 8,
+   "seeds": [
+    [
+     732,
+     1268
+    ]
+   ]
+  },
+  "creek": {
+   "kind": "water",
+   "hole": 0,
+   "seeds": [
+    [
+     570,
+     979
+    ],
+    [
+     790,
+     808
+    ],
+    [
+     1020,
+     628
+    ]
+   ],
+   "path": [
+    [
+     30,
+     1274
+    ],
+    [
+     75,
+     1243
+    ],
+    [
+     120,
+     1221
+    ],
+    [
+     165,
+     1206
+    ],
+    [
+     210,
+     1195
+    ],
+    [
+     255,
+     1188
+    ],
+    [
+     300,
+     1180
+    ],
+    [
+     345,
+     1143
+    ],
+    [
+     390,
+     1124
+    ],
+    [
+     435,
+     1111
+    ],
+    [
+     480,
+     1067
+    ],
+    [
+     525,
+     1032
+    ],
+    [
+     570,
+     979
+    ],
+    [
+     615,
+     960
+    ],
+    [
+     660,
+     933
+    ],
+    [
+     705,
+     872
+    ],
+    [
+     750,
+     833
+    ],
+    [
+     795,
+     815
+    ],
+    [
+     840,
+     803
+    ],
+    [
+     885,
+     755
+    ],
+    [
+     930,
+     698
+    ],
+    [
+     975,
+     674
+    ],
+    [
+     1020,
+     613
+    ],
+    [
+     1081,
+     560
+    ]
+   ]
+  }
+ },
+ "erase": [
+  [
+   [
+    155,
+    842
+   ],
+   [
+    196,
+    842
+   ],
+   [
+    196,
+    884
+   ],
+   [
+    155,
+    884
+   ]
+  ]
+ ],
+ "_erase": [
+  "hole 1: the hatch marks in the neck of the fairway (a slope, not an outline)"
+ ],
+ "lines": [],
+ "pins": {
+  "1": [
+   240,
+   569
+  ],
+  "2": [
+   267,
+   193
+  ],
+  "3": [
+   859,
+   351
+  ],
+  "4": [
+   1029,
+   1287
+  ],
+  "5": [
+   550,
+   1377
+  ],
+  "6": [
+   414,
+   315
+  ],
+  "7": [
+   557,
+   1075
+  ],
+  "8": [
+   418,
+   1166
+  ]
+ },
+ "_pins": "the foot of each drawn flag",
+ "hatch": {
+  "hole1_neck": [
+   [
+    160,
+    830
+   ],
+   [
+    190,
+    858
+   ]
+  ],
+  "hole3_bend": [
+   [
+    707,
+    205
+   ],
+   [
+    787,
+    187
+   ]
+  ],
+  "green5_tier": [
+   [
+    470,
+    1435
+   ],
+   [
+    560,
+    1432
+   ]
+  ]
+ },
+ "_hatch": "where the hatch marks (slopes) are drawn; make_mysample1.py shapes the ground from them"
+}

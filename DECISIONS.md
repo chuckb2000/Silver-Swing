@@ -1853,6 +1853,17 @@ mysample1.md) is built through the normal pipeline from the traced drawing; cour
   upload queues skip private course ids as well. A round in progress there is saved and resumed
   like any other. A match can't be set up on it (the new-round screen in match mode goes to the
   course list).
+- **The tracer** (developer, 2026-12-14: the first trace "is not what my drawing looks like ...
+  you need a better tracing system"): `pipeline/sketch_trace.py <id>` traces a drawn course along
+  the centre of its pen lines, so each edge sits on the line drawn and touching shapes share it.
+  Pen is what is darker than the paper less the darkness of long straight level lines (the ruled
+  lines; a pen stroke crossing one is darker and stays) and of the red margin; stipple dots go;
+  the pen's skeleton is cleaned (marks, spurs, ruled-line stubs), gaps are closed (two line ends
+  pointing at each other, or an end running into a line close ahead; the page edge closes what
+  runs off it), and each shape is the paper between the lines under its seeds or along its path
+  (`data/<id>/sketch/seeds.json`; `erase` for hatching that touches an outline). It writes a
+  photo-beside-trace sheet per quarter of the page to check every shape, and stops on a shape that
+  runs out through a gap. mysample1 was retraced with it and checked shape by shape.
 - `course_play.test.ts` runs the every-course checks on private courses too;
   `private_course.test.ts` and `tests/e2e/private_course.spec.ts` cover the code, the course and the
   summary (nothing kept, nothing sent).

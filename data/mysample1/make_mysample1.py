@@ -3,8 +3,9 @@
 list, opened with a code in bonus mode, and never on a leaderboard (course_config
 "private"; DECISIONS.md "A private course from a drawing").
 
-The drawing is the only source (sketch/sketch.jpg, straightened). Its shapes were
-traced into sketch/shapes.json (page pixels, y down): greens, fairways, bunkers, the
+The drawing is the only source (sketch/sketch.jpg, straightened). pipeline/sketch_trace.py
+traces its shapes along the centre of the pen lines into sketch/shapes.json (page pixels,
+y down), from sketch/seeds.json (which drawn shape is what): greens, fairways, bunkers, the
 two tee boxes of each hole and the creek. The developer's calls (2026-12-14): the
 routing as read from the numbers and flags, about 2,500 yd at par 30, a parkland
 setting. Everything the drawing doesn't say is made up here and listed below; this
@@ -18,7 +19,8 @@ White = the nearer) and the stroke index.
 
 Writes raw/mysample1.geojson (Overpass-style, WGS84), raw/dtm.tif and raw/chm.tif
 (EPSG:32610, metres, a made-up spot at x 500000 / y 5000000) and scorecard.csv.
-Run: python3 data/mysample1/make_mysample1.py  (then make course NAME=mysample1)
+Run: python3 pipeline/sketch_trace.py mysample1 && python3 data/mysample1/make_mysample1.py
+     (then make course NAME=mysample1)
 """
 from __future__ import annotations
 
