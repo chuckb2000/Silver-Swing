@@ -8,7 +8,10 @@ import type { CourseJson } from '../../src/data/course';
 import { codeHash, courseForCode, isPrivateId, PRIVATE_COURSES, unlockedCourses } from '../../src/data/privateCourses';
 import { isListedEagle } from '../../src/save/eagleReport';
 import { Round } from '../../src/systems/game/round';
-import { COURSES_DIR, loadCourseFiles, registry, robotRound, roundCfg } from './helpers';
+import { Rng } from '../../src/systems/physics/rng';
+import { simulateShot } from '../../src/systems/physics/sim';
+import { SURF } from '../../src/systems/physics/surfaces';
+import { COURSES_DIR, loadCourseFiles, meterFor, registry, robotRound, roundCfg } from './helpers';
 
 describe('private courses', () => {
   it('are not on the course list', () => {
@@ -86,4 +89,73 @@ describe('private courses', () => {
       });
     });
   }
+});
+
+// The trees along mysample1's creek are made up (the drawing has none). The developer asked (2026-12-14)
+// whether the ones between the end of 7's fairway and its green kept a player from reaching the green:
+// from the right of the fairway's last 45 m every shot at it hit them, so they and three on the left of
+// 4's crossing are in course_config.json drop_trees. A perfect strike, no wind, every brush of a crown
+// a hit (the game's chance is 15 % a metre).
+describe('mysample1: the creek trees leave the way open', () => {
+  const course = loadCourseFiles('mysample1');
+  const T = course.terrain;
+  class AlwaysHit extends Rng { next(): number { return 0; } }
+  const calm = { dir: 0, mph: 0, vx: 0, vy: 0 };
+  const wet = (x: number, y: number) => [SURF.water, SURF.obWater].includes(T.surface(x, y) as never);
+  const acrossCreek = (x: number, y: number, to: [number, number]) => {
+    for (let k = 0; k <= 40; k++) if (wet(x + ((to[0] - x) * k) / 40, y + ((to[1] - y) * k) / 40)) return true;
+    return false;
+  };
+  /** fairway spots in a box on the near side of the creek from a point of the hole line, not under a tree */
+  const fairway = (x0: number, x1: number, y0: number, y1: number, near: [number, number]) => {
+    const out: [number, number][] = [];
+    for (let x = x0; x <= x1; x += 3) for (let y = y0; y <= y1; y += 3) {
+      if (T.surface(x, y) !== SURF.fairway || acrossCreek(x, y, near) || course.obstacles.canopyOverhead(x, y)) continue;
+      out.push([x, y]);
+    }
+    return out;
+  };
+  const clear = (r: Round, clubId: string, at: [number, number], scale: number) => {
+    const aim = Math.atan2(at[1] - r.ball.y, at[0] - r.ball.x);
+    const sim = simulateShot(T, course.obstacles, r.plan(clubId, aim, meterFor(1, 0, false), 0, scale).spec, new AlwaysHit(1));
+    return !sim.events.some((e) => e.type === 'trunk' || e.type === 'canopy');
+  };
+
+  it("7: the club the game picks, at the middle of the green, clears the trees from anywhere on the fairway", () => {
+    const r = new Round(course, roundCfg(course, [7]));
+    r.startHole(0);
+    r.wind = calm;
+    const green: [number, number] = [r.hole.greenCenter[0], r.hole.greenCenter[1]];
+    const spots = fairway(250, 345, 236, 400, [307.46, 396.15]);
+    expect(spots.length).toBeGreaterThan(200);
+    const blocked: string[] = [];
+    for (const [x, y] of spots) {
+      r.ball = { x, y, teedUp: false };
+      r.refreshLie();
+      const club = r.autoClub();
+      if (!clear(r, club.id, green, r.autoSwingScale(club))) blocked.push(`${x},${y} ${club.id}`);
+    }
+    expect(blocked).toEqual([]);
+  });
+
+  it('4: from the left end of the first fairway a second shot crosses the creek clear of the trees', () => {
+    const r = new Round(course, roundCfg(course, [4]));
+    r.startHole(0);
+    r.wind = calm;
+    const second: [number, number][] = [[377, 260], [372.5, 237], [368.05, 213.65]]; // down the second fairway
+    const spots = fairway(336, 380, 300, 440, [404.55, 400.9]);
+    expect(spots.length).toBeGreaterThan(40);
+    const blocked: string[] = [];
+    for (const [x, y] of spots) {
+      r.ball = { x, y, teedUp: false };
+      r.refreshLie();
+      const ok = second.some((t) => {
+        const d = Math.hypot(t[0] - x, t[1] - y);
+        const club = r.allowedClubs().filter((c) => c.kind !== 'putter').sort((a, b) => Math.abs(r.fullCarry(a) - d) - Math.abs(r.fullCarry(b) - d))[0];
+        return clear(r, club.id, t, 1);
+      });
+      if (!ok) blocked.push(`${x},${y}`);
+    }
+    expect(blocked).toEqual([]);
+  });
 });

@@ -56,7 +56,7 @@ are the drawing's two boxes per hole (Blue = the farther one), not open question
 
 ## Tree detection (made-up trees)
 
-- 1318 trees detected in the world extent (386 inside the course), 288 conifers / 1030 deciduous; median height 18.3 m, max 24.0 m.
+- 1307 trees detected in the world extent (375 inside the course), 287 conifers / 1020 deciduous; median height 18.3 m, max 24.0 m.
 - Dropped: 0 tops on building footprints, 0 over the lake, 0 tiny crowns.
 - Dropped on playing surfaces (spec 5.4): 0 -> 
 - OSM natural=tree points matched by a detected tree within 4 m: 0 of 0.

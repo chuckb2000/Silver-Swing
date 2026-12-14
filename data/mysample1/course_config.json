@@ -58,6 +58,63 @@
       "note": "the drawing's two-lobed green with hatch marks between: the south lobe 0.6 m below the north one, where the flag is (the drawn flag is the pin)"
     }
   ],
+  "drop_trees": [
+    {
+      "x": 319.5,
+      "y": 323.5,
+      "reason": "between the end of 7's fairway and the creek: from the right side of the fairway's last 30 m every shot at the 7th green hit these trees (the developer's question, 2026-12-14)"
+    },
+    {
+      "x": 315.5,
+      "y": 315.5,
+      "reason": "between the end of 7's fairway and the creek: from the right side of the fairway's last 30 m every shot at the 7th green hit these trees (the developer's question, 2026-12-14)"
+    },
+    {
+      "x": 312.5,
+      "y": 306.5,
+      "reason": "between the end of 7's fairway and the creek: from the right side of the fairway's last 30 m every shot at the 7th green hit these trees (the developer's question, 2026-12-14)"
+    },
+    {
+      "x": 330.5,
+      "y": 325.5,
+      "reason": "between the end of 7's fairway and the creek: from the right side of the fairway's last 30 m every shot at the 7th green hit these trees (the developer's question, 2026-12-14)"
+    },
+    {
+      "x": 327.5,
+      "y": 316.5,
+      "reason": "between the end of 7's fairway and the creek: from the right side of the fairway's last 30 m every shot at the 7th green hit these trees (the developer's question, 2026-12-14)"
+    },
+    {
+      "x": 322.5,
+      "y": 308.5,
+      "reason": "between the end of 7's fairway and the creek: from the right side of the fairway's last 30 m every shot at the 7th green hit these trees (the developer's question, 2026-12-14)"
+    },
+    {
+      "x": 309.5,
+      "y": 295.5,
+      "reason": "between the end of 7's fairway and the creek: from the right side of the fairway's last 30 m every shot at the 7th green hit these trees (the developer's question, 2026-12-14)"
+    },
+    {
+      "x": 310.5,
+      "y": 266.5,
+      "reason": "between the end of 7's fairway and the creek: from the right side of the fairway's last 30 m every shot at the 7th green hit these trees (the developer's question, 2026-12-14)"
+    },
+    {
+      "x": 367.5,
+      "y": 338.5,
+      "reason": "left of where 4 crosses the creek: second shots from the left end of the first fairway hit these trees (the developer's question, 2026-12-14)"
+    },
+    {
+      "x": 352.5,
+      "y": 337.5,
+      "reason": "left of where 4 crosses the creek: second shots from the left end of the first fairway hit these trees (the developer's question, 2026-12-14)"
+    },
+    {
+      "x": 353.5,
+      "y": 348.5,
+      "reason": "left of where 4 crosses the creek: second shots from the left end of the first fairway hit these trees (the developer's question, 2026-12-14)"
+    }
+  ],
   "attribution": [
     "Course drawn by the developer; shapes traced from the drawing"
   ],

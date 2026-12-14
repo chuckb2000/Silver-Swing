@@ -711,7 +711,9 @@ DECISIONS.md with the reason.
     the procedure for the next drawing is `docs/SKETCH_COURSE.md` (`pipeline/sketch_page.py`
     straightens the photo). Not listed; the
     code "sketch" in bonus mode opens it on a device (`src/data/privateCourses.ts`, course_config
-    and course.json `private`); its rounds, eagles and hole-outs go on no board. DECISIONS.md
+    and course.json `private`); its rounds, eagles and hole-outs go on no board. Eleven made-up
+    trees by the creek are dropped: they walled off the 7th green from the end of its fairway
+    (the developer's question; `private_course.test.ts` checks the way stays open). DECISIONS.md
     "A private course from a drawing"; docs/courses/mysample1.md.
 
 -   **Next task:** Item 1 of the player improvements (swing coach) is on

@@ -63,6 +63,12 @@ gaps. Fix with seeds/paths/erase/lines and run again until every shape matches.
   (m per page px, so the back tees come to the agreed length), `PARS`, `SI`, `BENDS` (the
   fairway's middle at each turn of each hole, page px), the ground (rolling, water in a shallow
   valley, a slope for each hatch), the trees (none on the lines of play or the shapes).
+- The made-up trees must not wall off a green: from every spot on a hole's last fairway, the
+  club the game picks, struck perfectly at the middle of the green with no wind, touches no
+  tree (and on a par 5, a second shot from the first fairway reaches the next one). mysample1's
+  7th had trees in the corner where its fairway ends to one side of the line;
+  `private_course.test.ts` "the creek trees leave the way open" is the check to copy. Drop the
+  trees in the way with `course_config.json` `drop_trees` (x, y from `trees.json`, a reason).
 - `data/<id>/course_config.json` like mysample1's: `private` if private, the tee sets (Blue =
   the box farther from the green), `default_tee` the longest, `green_tiers` for a drawn tier,
   the theme for the setting.

@@ -29,9 +29,10 @@ also runs on private courses) and `private_course.test.ts` pass.
     (`sketch/shapes.json`); everything else is made up by `make_mysample1.py`.
 -   **Water:** the creek, a red penalty area on the page; past the page edges it is plain
     water (out of bounds). Out of bounds is the edge of the page.
--   **Trees:** 1,318 made-up trees (386 on the page): clumps between the holes, a line along
+-   **Trees:** 1,307 made-up trees (375 on the page): clumps between the holes, a line along
     both banks of the creek, woods round the page; none within 16 m of a line of play,
-    7 m of a fairway, 12 m of a green. About a fifth conifers.
+    7 m of a fairway, 12 m of a green. About a fifth conifers. Eleven more by the creek are
+    in `course_config.json` `drop_trees` (below).
 
 ## Scorecard
 
@@ -61,6 +62,15 @@ Blue, the longer set (each hole's box farther from its green).
     drawing - green 6 where it meets its fairway, green 8 and its bunker, hole 1's bunkers
     and fairway ("you need a better tracing system"). Retraced with `pipeline/sketch_trace.py`,
     which follows the centre of each pen line; checked shape by shape against the photo.
+-   2026-12-14: the developer asked whether the trees by the creek kept a player from
+    reaching the 7th green. They did: from the right side of the fairway's last 30 m (61 of
+    the 253 spots on a 3 m grid over its last 65 m) the club the game picks, struck perfectly
+    at the middle of the green, went into them, and from 27 spots no club got over (the trees
+    are 14-24 m tall and 10-35 m in front). Eight are dropped there and three more on the left of 4's crossing of
+    the creek, where second shots from the left end of the first fairway hit them
+    (`drop_trees`; the trees along the creek either side of these stay). Now no fairway spot
+    on 7 is blocked; `private_course.test.ts` "the creek trees leave the way open" checks
+    both holes.
 
 ## New pipeline keys or theme
 
@@ -90,3 +100,7 @@ Blue, the longer set (each hole's box farther from its green).
     depends on the light on the page.
 -   A long shape cut into pieces by marks (stipple, wave marks in the creek) is best given a
     path down its middle in `seeds.json`; hatching that touches an outline is erased there.
+-   Made-up trees kept off the lines of play can still wall off a green: where a fairway ends
+    to one side of the line (7 turns left over the creek), the trees in the corner stand
+    between the end of the fairway and the green. Fly the approach from every fairway spot
+    before showing the course.
