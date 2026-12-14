@@ -707,7 +707,9 @@ DECISIONS.md with the reason.
 -   **A private course from a drawing (design chat, 2026-12-14):** branch `design/mysample1`,
     unmerged: mysample1, the developer's hand-drawn eight holes (par 30, about 2,500 yd), traced
     from a photo along the centre of the pen lines (`pipeline/sketch_trace.py`, seeds in
-    `data/mysample1/sketch/seeds.json`) and built by the pipeline (`data/mysample1/make_mysample1.py`). Not listed; the
+    `data/mysample1/sketch/seeds.json`) and built by the pipeline (`data/mysample1/make_mysample1.py`);
+    the procedure for the next drawing is `docs/SKETCH_COURSE.md` (`pipeline/sketch_page.py`
+    straightens the photo). Not listed; the
     code "sketch" in bonus mode opens it on a device (`src/data/privateCourses.ts`, course_config
     and course.json `private`); its rounds, eagles and hole-outs go on no board. DECISIONS.md
     "A private course from a drawing"; docs/courses/mysample1.md.
@@ -1784,7 +1786,10 @@ the course list the game offers is made from the courses' own `course.json`
 files (`game/scripts/course-lists.mjs`), so nothing here changes when a course
 lands: `ls docs/courses/` is the list. The first course, Oswego Lake, is
 `docs/courses/oswego_lake.md`; the practice ground is
-`data/practice/make_practice.py` (DECISIONS.md "Player improvements").
+`data/practice/make_practice.py` (DECISIONS.md "Player improvements"). A course drawn by
+hand (a photo of a sketch) is built by `docs/SKETCH_COURSE.md`: straighten the page
+(`pipeline/sketch_page.py`), trace along the pen lines (`pipeline/sketch_trace.py`), check
+every shape against the drawing, then build.
 
 **12. Repository layout**
 
