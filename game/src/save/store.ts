@@ -35,6 +35,7 @@ export interface Settings {
   hideFromBoards: boolean; // keep this player off every shared leaderboard (server /api/hide; developer, 2026-10-20)
   hideSent: boolean | null; // the hide choice the server last confirmed (null: never sent)
   challengePopups: boolean; // show a note when someone is looking for a match ("open to a challenge"; developer, 2026-10-22)
+  unlocked: string[]; // private courses opened with a code in bonus mode (data/privateCourses.ts; developer, 2026-12-14)
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -45,6 +46,7 @@ export const DEFAULT_SETTINGS: Settings = {
   hideFromBoards: false,
   hideSent: null,
   challengePopups: true,
+  unlocked: [],
 };
 
 const mem = new Map<string, unknown>();
@@ -138,6 +140,7 @@ export async function loadSettings(): Promise<Settings> {
   const s = await read<Partial<Settings>>('settings');
   const out = { ...DEFAULT_SETTINGS, ...(s ?? {}) };
   if (!out.tees || typeof out.tees !== 'object') out.tees = {};
+  if (!Array.isArray(out.unlocked)) out.unlocked = [];
   // the default tees became the longest set (developer, 2026-10-31): a course remembered on its old,
   // shorter default goes to the longest; a set the player chose stays
   if (!out.teesLongest) {

@@ -1,9 +1,11 @@
 // Bonus mode (developer, 2026-10-27): cross-country golf, reached from "my golf"
 // and kept off every other board and list. The rules in a few lines, the course
-// to play, its best cross-country rounds (lowest strokes), and "play".
+// to play, its best cross-country rounds (lowest strokes), and "play". Also the
+// way to private courses (developer, 2026-12-14; data/privateCourses.ts): "code"
+// opens one on this device, and each opened one gets a button here.
 
 import { app } from '../app';
-import { LeaderboardEntry, loadBoard } from '../save/store';
+import { LeaderboardEntry, loadBoard, saveSettings } from '../save/store';
 import { fetchXcBoard, flushUploads, onlineAvailable } from '../save/online';
 import { compareRounds } from '../systems/rules/scoring';
 import { XC_MAX_YD, XC_MIN_YD } from '../systems/game/crossCountry';
@@ -11,8 +13,10 @@ import { shareRound } from '../ui/shareCard';
 import { Button, COLORS, fitHeading, onTap, Panel, setTxt, txt } from '../ui/widgets';
 import { DEFAULT_NAME } from '../save/names';
 import { shortName } from '../save/milestones';
-import { MenuScene } from './menu';
-import { confirmDiscard, startXc, useCourse, withName } from './flow';
+import { ensureBg, MenuScene } from './menu';
+import { confirmDiscard, startXc, useCourse, useCourseQuietly, withName } from './flow';
+import { unlockedCourses } from '../data/privateCourses';
+import { askCourseCode } from '../ui/courseCode';
 import { LoadSuperseded } from '../data/courses';
 
 /** The course last chosen here (else the current one). */
@@ -58,7 +62,7 @@ export class BonusScene extends MenuScene {
       y += Math.round(t.height) + 2;
     }
     y += 4;
-    if (!app.courses.some((c) => c.id === courseSel)) courseSel = app.course?.json.id ?? app.courses[0]?.id ?? '';
+    if (!app.courses.some((c) => c.id === courseSel)) courseSel = app.courses.find((c) => c.id === app.course?.json.id)?.id ?? app.courses[0]?.id ?? '';
     const info = app.courses.find((c) => c.id === courseSel);
     if (!info) return;
     const cl = txt(this, x0 + 12, y + 3, `${info.name.toLowerCase()}  ·  ${info.holes} legs`, { color: COLORS.yellow, maxWidth: pw - 140 });
@@ -67,6 +71,7 @@ export class BonusScene extends MenuScene {
     this.root.add(new Button(this, x0 + pw - 66, y, 54, 15, 'play', () => this.play(), { color: 'orange' }));
     y += Math.max(22, Math.round(cl.height) + 10); // a long name wraps on a phone
     this.root.add(new Button(this, x0 + 6, y0 + ph - 20, 44, 15, 'back', () => this.back(), { color: 'grey' }));
+    this.privateRow(x0 + 54, x0 + pw - 6, y0 + ph - 20);
     await this.leaderboard(x0, y, pw, y0 + ph - 24, info.name);
   }
 
@@ -156,35 +161,79 @@ export class BonusScene extends MenuScene {
     this.root.add(txt(this, x0 + pw / 2, y + 8, msg, { origin: [0.5, 0], color: COLORS.dim, maxWidth: pw - 24 }));
   }
 
+  /**
+   * Private courses (data/privateCourses.ts), right of "back": "code" to open one, and a button for
+   * each course this device has opened, which goes to the new-round screen on it.
+   */
+  private privateRow(left: number, right: number, y: number) {
+    this.root.add(new Button(this, right - 40, y, 40, 15, 'code', () => this.enterCode(), { color: 'grey' }));
+    let x = right - 44;
+    for (const c of unlockedCourses(app.settings.unlocked)) {
+      const probe = txt(this, 0, 0, c.name.toLowerCase());
+      const w = Math.min(120, Math.max(54, Math.ceil(probe.width) + 14));
+      probe.destroy();
+      if (x - w < left) break; // a narrow phone: as many as fit
+      this.root.add(new Button(this, x - w, y, w, 15, c.name.toLowerCase(), () => this.playPrivate(c.id), { color: 'orange' }));
+      x -= w + 4;
+    }
+  }
+
+  /** A course code: a right one opens its course on this device. */
+  private enterCode() {
+    if (this.busy) return;
+    askCourseCode(this, (c) => {
+      if (!c || !this.sys.isActive()) return;
+      if (!app.settings.unlocked.includes(c.id)) {
+        app.settings.unlocked = [...app.settings.unlocked, c.id];
+        void saveSettings(app.settings);
+      }
+      this.rebuild();
+    });
+  }
+
+  /** A private course: load it (not remembered as the last course: it isn't on the list), then the new-round screen. */
+  private playPrivate(id: string) {
+    if (this.busy) return;
+    this.loading(() => useCourseQuietly(this, id, this.progress), () => { ensureBg(this); this.scene.start('setup'); });
+  }
+
   /** Load the course if needed (asking about a round in progress and a name first), then the planner. */
   private play() {
     if (this.busy) return;
     void confirmDiscard(this, this.root, () => withName(this, () => {
-      this.busy = true;
-      const W = app.view.w, H = app.view.h;
-      // its own layer over the screen: a resize draws the screen again underneath and the cover stays
-      const dim = this.add.rectangle(0, 0, W, H, 0x081018, 0.7).setOrigin(0, 0).setInteractive();
-      const msg = txt(this, W / 2, H / 2 - 4, 'loading course...', { origin: [0.5, 0], scale: 2, color: COLORS.yellow });
-      const cover = this.add.container(0, 0, [dim, msg]).setDepth(500);
-      const place = () => {
-        dim.setSize(app.view.w, app.view.h);
-        (dim.input?.hitArea as Phaser.Geom.Rectangle | undefined)?.setSize(app.view.w, app.view.h);
-        msg.setPosition(Math.round(app.view.w / 2), Math.round(app.view.h / 2 - 4));
-      };
-      this.scale.on('resize', place);
-      this.events.once('shutdown', () => { this.scale.off('resize', place); this.busy = false; if (cover.active) cover.destroy(); });
-      void (async () => {
-        try {
-          await useCourse(this, courseSel, (f) => { if (msg.active) setTxt(msg, `loading course ${Math.round(f * 100)}%`); });
-        } catch (e) {
-          if (e instanceof LoadSuperseded) return;
-          console.error(e);
-          window.location.reload();
-          return;
-        }
-        this.scene.stop('bg');
-        startXc(this);
-      })();
+      this.loading(() => useCourse(this, courseSel, this.progress), () => { this.scene.stop('bg'); startXc(this); });
     }));
+  }
+
+  /** shows the loading percentage on the cover while one is up */
+  private progress = (_f: number) => {};
+
+  /** A cover saying "loading course..." while `load` runs, then `then` (a failed load reloads the page). */
+  private loading(load: () => Promise<void>, then: () => void) {
+    this.busy = true;
+    const W = app.view.w, H = app.view.h;
+    // its own layer over the screen: a resize draws the screen again underneath and the cover stays
+    const dim = this.add.rectangle(0, 0, W, H, 0x081018, 0.7).setOrigin(0, 0).setInteractive();
+    const msg = txt(this, W / 2, H / 2 - 4, 'loading course...', { origin: [0.5, 0], scale: 2, color: COLORS.yellow });
+    const cover = this.add.container(0, 0, [dim, msg]).setDepth(500);
+    const place = () => {
+      dim.setSize(app.view.w, app.view.h);
+      (dim.input?.hitArea as Phaser.Geom.Rectangle | undefined)?.setSize(app.view.w, app.view.h);
+      msg.setPosition(Math.round(app.view.w / 2), Math.round(app.view.h / 2 - 4));
+    };
+    this.scale.on('resize', place);
+    this.events.once('shutdown', () => { this.scale.off('resize', place); this.busy = false; if (cover.active) cover.destroy(); });
+    this.progress = (f) => { if (msg.active) setTxt(msg, `loading course ${Math.round(f * 100)}%`); };
+    void (async () => {
+      try {
+        await load();
+      } catch (e) {
+        if (e instanceof LoadSuperseded) return;
+        console.error(e);
+        window.location.reload();
+        return;
+      }
+      then();
+    })();
   }
 }

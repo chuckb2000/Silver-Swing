@@ -691,18 +691,25 @@ DECISIONS.md with the reason.
     Actions first".
 
 -   **Holiday themes (design chat, 2026-11-13):** branch `design/holidays`,
-    unmerged: from the Saturday before Thanksgiving to the Sunday after, and
+    merged (#127): from the Saturday before Thanksgiving to the Sunday after, and
     12-31 December, the title, every course (restyled at load, no rebuild),
     the golfer, the flag and the music dress up; players can't turn it off
     (`systems/game/holiday.ts`, `ui/holidayArt.ts`, `HolidayFxScene`,
     `assets-src/holiday.py`, `assets-src/music/carols.py`); `?holiday=`
     previews one. DECISIONS.md "Holiday themes".
 
--   **Marshes (design chat, 2026-11-14):** branch `design/marsh`. Every course's water checked
+-   **Marshes (design chat, 2026-11-14):** branch `design/marsh`, merged (#166). Every course's water checked
     against an aerial photo; 34 marsh, wet-meadow and wooded-swamp areas on 11 courses that were
     drawn as open water are now red penalty areas drawn as marsh with red stakes inside the boundary
     (course_config `marsh_water_osm`, `marsh_outside_osm`; `pipeline/marsh_pools.py` for the open
     water in them), the ground outside it. DECISIONS.md "Marshes are drawn as marsh, with red stakes".
+
+-   **A private course from a drawing (design chat, 2026-12-14):** branch `design/mysample1`,
+    unmerged: mysample1, the developer's hand-drawn eight holes (par 30, about 2,500 yd), traced
+    from a photo and built by the pipeline (`data/mysample1/make_mysample1.py`). Not listed; the
+    code "sketch" in bonus mode opens it on a device (`src/data/privateCourses.ts`, course_config
+    and course.json `private`); its rounds, eagles and hole-outs go on no board. DECISIONS.md
+    "A private course from a drawing"; docs/courses/mysample1.md.
 
 -   **Next task:** Item 1 of the player improvements (swing coach) is on
     `design/coach`, unmerged. Also: the third playtest (putting, yellow

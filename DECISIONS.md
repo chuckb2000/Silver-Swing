@@ -1828,3 +1828,31 @@ there should be red stakes around it". course_config `marsh_water_osm` lists suc
 The minimaps still show marshes in the water colour: on a schematic map blue reads as "penalty area".
 Each course was first rebuilt unchanged on the current pipeline, then given the key and pinned to it.
 Crosswater (PR #162) keeps its own fix (developer).
+
+## A private course from a drawing (developer, 2026-12-14)
+
+The developer drew an eight-hole course on a sheet of lined paper and asked for it in the game,
+"in test mode", then: "it can be in the game but you would have to enter a code in the bonus mode
+area so it's basically private and it won't show up on any leaderboards". mysample1 (docs/courses/
+mysample1.md) is built through the normal pipeline from the traced drawing; course_config
+`"private": true` puts `"private": true` in its course.json.
+
+- **Not listed:** `course-lists.mjs` leaves it out of `courses/index.json` (no course screen,
+  daily, par days, cross-country, match, title view or card); `land.py` doesn't add it to the
+  daily rotation.
+- **A code in bonus mode:** a "code" button at the bottom of bonus mode opens a box; a right code
+  (`src/data/privateCourses.ts`, kept as FNV-1a hashes so the script doesn't spell it out; mysample1's
+  is "sketch") adds the course to `settings.unlocked` on this device, and bonus mode shows a button
+  for each opened course. It goes to the new-round screen (tees, round length, difficulty); the
+  course isn't remembered as the last course played. Private, not secret: the files can be fetched
+  by name.
+- **On no board:** a finished round on a private course goes to a short summary (the card, "a
+  private course: this round is not kept on any leaderboard", title / bonus / play again) and is
+  not saved to this device's board, so it is in no leaderboard, stats tab, "my golf", milestone or
+  handicap, and never sent. Eagles and hole-outs on it are not recorded (`eagleReport.ts`), and the
+  upload queues skip private course ids as well. A round in progress there is saved and resumed
+  like any other. A match can't be set up on it (the new-round screen in match mode goes to the
+  course list).
+- `course_play.test.ts` runs the every-course checks on private courses too;
+  `private_course.test.ts` and `tests/e2e/private_course.spec.ts` cover the code, the course and the
+  summary (nothing kept, nothing sent).

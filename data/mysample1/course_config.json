@@ -1,0 +1,65 @@
+{
+  "id": "mysample1",
+  "name": "mysample1",
+  "location": "drawn by hand (made up for the game)",
+  "state": "--",
+  "architects": "the developer (a sketch on lined paper, 2026-12-14)",
+  "theme": "worcester_cc",
+  "epsg": 32610,
+  "private": true,
+  "osm_sources": [
+    "raw/mysample1.geojson"
+  ],
+  "boundary_name": "mysample1",
+  "dtm": {
+    "path": "raw/dtm.tif",
+    "units": "m",
+    "source": "made up by data/mysample1/make_mysample1.py (no real place)"
+  },
+  "chm": {
+    "path": "raw/chm.tif",
+    "units": "m",
+    "source": "made up by data/mysample1/make_mysample1.py",
+    "label": "made-up trees"
+  },
+  "world": {
+    "x0": 500000,
+    "y0": 5000000,
+    "width": 530,
+    "height": 680,
+    "note": "the drawing's page at 0.365 m a pixel, 64 m of lawn and trees round it"
+  },
+  "tee_sets": [
+    {
+      "name": "Blue",
+      "playable": true,
+      "rating": 0,
+      "slope": 0,
+      "total_yd": 2519
+    },
+    {
+      "name": "White",
+      "playable": true,
+      "rating": 0,
+      "slope": 0,
+      "total_yd": 2287
+    }
+  ],
+  "default_tee": "Blue",
+  "scorecard_source": "made up from the drawing: pars as the developer chose (par 30), yardages measured from the traced layout at the chosen scale",
+  "penalty_default": "red",
+  "driving_range_is_ob": false,
+  "green_tiers": [
+    {
+      "hole": 5,
+      "drop_m": 0.6,
+      "width_m": 3.0,
+      "low_side": "left",
+      "note": "the drawing's two-lobed green with hatch marks between: the south lobe 0.6 m below the north one, where the flag is (the drawn flag is the pin)"
+    }
+  ],
+  "attribution": [
+    "Course drawn by the developer; shapes traced from the drawing"
+  ],
+  "notes": "A private course from the developer's drawing (2026-12-14): not on the course list, opened with a code in bonus mode, never on a leaderboard (s10 `private`; DECISIONS.md \"A private course from a drawing\")."
+}

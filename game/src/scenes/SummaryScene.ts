@@ -23,13 +23,16 @@ import { charTex } from '../ui/holidayArt';
 export class SummaryScene extends MenuScene {
   private entry!: LeaderboardEntry;
   private rankLine = '';
+  /** a round on a private course: not kept or sent anywhere (flow.ts finishRound) */
+  private privateRound = false;
 
   constructor() {
     super('summary');
   }
 
-  init(data: { entry: LeaderboardEntry }) {
+  init(data: { entry: LeaderboardEntry; private?: boolean }) {
     this.entry = data.entry;
+    this.privateRound = !!data.private;
     this.sounded = false;
   }
 
@@ -44,6 +47,7 @@ export class SummaryScene extends MenuScene {
     if (W >= 400) this.root.add(this.add.image(6, 4, charTex(this, 'portrait'), 'portrait').setOrigin(0, 0));
     const card = scorecard(this, r, W, H - 30);
     this.root.add(card);
+    if (this.privateRound) { this.privateButtons(W, H); return; }
     const tour = isTourId(e.course);
     const g = this.gen;
     // the ways out first: the lines below wait on the network (up to 8 s each on a stalled connection),
@@ -145,5 +149,20 @@ export class SummaryScene extends MenuScene {
       void saveSettings(app.settings);
       if (this.sys.isActive()) this.rebuild();
     });
+  }
+
+  /**
+   * A private course's round (data/privateCourses.ts): the card and a note; no placing, milestones
+   * or share, and nothing to send. "play again" opens the new-round screen on the same course.
+   */
+  private privateButtons(W: number, H: number) {
+    const bw = Math.min(84, Math.floor((W - 20) / 3));
+    const bx = (i: number) => Math.round(W / 2 - 1.5 * bw - 4 + i * (bw + 4));
+    this.root.add(new Button(this, bx(0), H - 24, bw, 16, 'title', () => this.scene.start('title'), { color: 'grey' }));
+    this.root.add(new Button(this, bx(1), H - 24, bw, 16, 'bonus', () => this.scene.start('bonus'), { color: 'grey' }));
+    this.root.add(new Button(this, bx(2), H - 24, bw, 16, 'play again', () => this.scene.start('setup')));
+    const note = txt(this, W / 2, H - 38, 'a private course: this round is not kept on any leaderboard', { origin: [0.5, 0], color: COLORS.dim, maxWidth: W - 12 });
+    if (note.height > 12) note.y = H - 30 - note.height;
+    this.root.add(note);
   }
 }

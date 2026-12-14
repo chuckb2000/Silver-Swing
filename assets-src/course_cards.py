@@ -209,7 +209,7 @@ def listed_courses() -> list[dict]:
     out = []
     for f in sorted((PUBLIC / "courses").glob("*/course.json")):
         c = json.load(open(f))
-        if c.get("practice") or c.get("id") != f.parent.name:
+        if c.get("practice") or c.get("private") or c.get("id") != f.parent.name:
             continue
         out.append({"id": c["id"], "group": c.get("group")})
     return out

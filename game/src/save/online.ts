@@ -12,6 +12,7 @@ import { loadBoard, loadEagles, loadHoleouts, loadUploaded, saveEagles, saveHole
 import { HoleOut, isHoleOut } from './holeouts';
 import { app } from '../app';
 import type { HcpRound } from '../systems/game/handicap';
+import { isPrivateId } from '../data/privateCourses';
 
 /** fetch with a time limit: a stalled phone connection must not hang a screen (8 s, 15 s for uploads). */
 function timed(url: string, init: RequestInit = {}, ms = 8000): Promise<Response> {
@@ -124,7 +125,7 @@ export function flushUploads(): Promise<number> {
       // the server, so the player code finds them on another device (developer, 2026-10-20: 5 rounds
       // on the phone, 9 on the computer). The server ignores rounds it has, apart from that.
       const resend = !resentForOwner();
-      const todo = all.filter((e) => (resend || !sent.has(e.id)) && isEntry(e) && e.player !== DEFAULT_NAME)
+      const todo = all.filter((e) => (resend || !sent.has(e.id)) && isEntry(e) && e.player !== DEFAULT_NAME && !isPrivateId(e.course))
         .sort((a, b) => Number(sent.has(a.id)) - Number(sent.has(b.id))); // rounds the server hasn't got first
       const owner = app.settings.playerKey;
       let n = 0;
@@ -177,7 +178,7 @@ export function flushEagles(): Promise<void> {
       const list = await loadEagles();
       // (not those under a name another device holds: they stayed at the front of the queue and the
       // eagles behind them were never sent)
-      const todo = list.filter((e) => !e.sent && e.player !== DEFAULT_NAME && !nameConflicts.has(e.player)).slice(0, 8);
+      const todo = list.filter((e) => !e.sent && e.player !== DEFAULT_NAME && !nameConflicts.has(e.player) && !isPrivateId(e.course)).slice(0, 8);
       if (!todo.length) return;
       try {
         const body = todo.map(({ sent: _s, ...e }) => ({ ...e, owner: app.settings.playerKey }));
@@ -233,7 +234,7 @@ export function flushHoleouts(): Promise<void> {
     holing = (async () => {
       if (!(await onlineAvailable())) return;
       const list = await loadHoleouts();
-      const todo = list.filter((h) => !h.sent && h.player !== DEFAULT_NAME && !nameConflicts.has(h.player)).slice(0, 5);
+      const todo = list.filter((h) => !h.sent && h.player !== DEFAULT_NAME && !nameConflicts.has(h.player) && !isPrivateId(h.course)).slice(0, 5);
       if (!todo.length) return;
       try {
         const body = todo.map(({ sent: _s, ...h }) => ({ ...h, owner: app.settings.playerKey }));

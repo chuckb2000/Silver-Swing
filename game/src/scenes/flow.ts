@@ -17,6 +17,7 @@ import { confirmBox } from '../ui/confirm';
 import { askName } from '../ui/nameInput';
 import { DEFAULT_NAME } from '../save/names';
 import { shortName } from '../save/milestones';
+import { isPrivateId, privateCourse } from '../data/privateCourses';
 
 export { holesFor, lengthLabel, lengthOf, lengthsFor } from '../systems/game/lengths';
 export type { RoundLength } from '../save/entry';
@@ -157,7 +158,7 @@ export function snapshotCourse(snap: Snap): string {
 export function snapshotWhere(snap: Snap): string {
   if (snap.cfg.xc) { const c = app.courses.find((k) => k.id === snap.cfg.courseId); return `cross-country${c ? ` at ${shortName(c.name)}` : ''}`; }
   if (isTourId(snap.cfg.courseId)) return `${snap.cfg.daily === localDayNow() ? "today's" : 'the'} ${tourName(snap.cfg.courseId)}`;
-  const c = app.courses.find((k) => k.id === snap.cfg.courseId);
+  const c = app.courses.find((k) => k.id === snap.cfg.courseId) ?? privateCourse(snap.cfg.courseId);
   return c ? shortName(c.name) : 'another course';
 }
 
@@ -253,8 +254,9 @@ export async function resumeRound(scene: Phaser.Scene, progress?: LoadProgress):
   const snap = await peekSnapshot();
   if (!snap) return false;
   const id = snapshotCourse(snap);
-  if (!app.courses.some((c) => c.id === id)) { await clearSnapshot(); return false; } // course no longer offered
-  if (snap.cfg.tour) await useCourseQuietly(scene, id, progress); // a tour round's course isn't the player's last course
+  if (!app.courses.some((c) => c.id === id) && !isPrivateId(id)) { await clearSnapshot(); return false; } // course no longer offered
+  // a tour round's course isn't the player's last course, nor is a private one (it isn't on the list)
+  if (snap.cfg.tour || isPrivateId(id)) await useCourseQuietly(scene, id, progress);
   else await useCourse(scene, id, progress);
   const res = await restoreRound();
   if (!res) { await clearSnapshot(); return false; } // nothing that can be played on: don't offer it again
@@ -289,6 +291,15 @@ export async function finishRound(scene: Phaser.Scene) {
   };
   // the daily round counts once a day: a second go on this device is an ordinary round (the server checks the player code too)
   // (the daily round and the day's par 3s / 4s / 5s each count once: a tour round is on its own board)
+  if (r.course.json.private) {
+    // a private course (data/privateCourses.ts): its card is shown, and nothing is kept or sent - no
+    // leaderboard, stats, milestones, handicap or "my golf" (developer, 2026-12-14)
+    await clearSnapshot();
+    scene.scene.stop('hud');
+    scene.scene.stop('play');
+    scene.scene.start('summary', { entry, private: true });
+    return;
+  }
   if (r.cfg.daily && !(await loadBoard()).some((b) => b.daily === r.cfg.daily && b.player === entry.player && isTourId(b.course) === isTourId(entry.course))) entry.daily = r.cfg.daily;
   await addToBoard(entry);
   await clearSnapshot();
