@@ -68,8 +68,12 @@ def main(argv: list[str]) -> int:
         sys.exit(f"[land] no data/{name}/course_config.json")
     tomorrow = (datetime.now(ZoneInfo("America/New_York")) + timedelta(days=1)).strftime("%Y-%m-%d")
     ids = game_ids(name)
-    added = add_to_roster(ids, tomorrow)
-    print(f"[land] daily rotation: {', '.join(added) + ' from ' + tomorrow if added else 'already in'}")
+    if json.load(open(ROOT / "data" / name / "course_config.json")).get("private"):
+        # a private course (game/src/data/privateCourses.ts) is in no daily, list or board
+        print("[land] daily rotation: none (a private course)")
+    else:
+        added = add_to_roster(ids, tomorrow)
+        print(f"[land] daily rotation: {', '.join(added) + ' from ' + tomorrow if added else 'already in'}")
     sys.path.insert(0, str(ROOT / "pipeline"))
     import pins
     if not pins.read_pin(name):
@@ -88,7 +92,7 @@ def main(argv: list[str]) -> int:
     if "--no-tests" in argv:
         return 0
     game = ROOT / "game"
-    files = ["tests/unit/course_play.test.ts", "tests/unit/courses.test.ts", "tests/unit/player.test.ts"]
+    files = ["tests/unit/course_play.test.ts", "tests/unit/courses.test.ts", "tests/unit/player.test.ts", "tests/unit/private_course.test.ts"]
     own = game / "tests" / "unit" / f"{name}.test.ts"
     if own.exists():
         files.append(str(own.relative_to(game)))

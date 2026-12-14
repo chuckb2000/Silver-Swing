@@ -1,0 +1,31 @@
+{
+ "photo": "the developer's photo of the drawing (2026-12-14), not kept in the repo",
+ "photo_px": [
+  1512,
+  2016
+ ],
+ "corners": [
+  [
+   197,
+   323
+  ],
+  [
+   1282,
+   281
+  ],
+  [
+   1316,
+   1804
+  ],
+  [
+   299,
+   1773
+  ]
+ ],
+ "found": false,
+ "page_px": [
+  1100,
+  1510
+ ],
+ "note": "straightened before pipeline/sketch_page.py existed; `sketch_page.py mysample1 <photo> --corners 197,323 1282,281 1316,1804 299,1773 --height 1510` gives the same page to about 1 px"
+}

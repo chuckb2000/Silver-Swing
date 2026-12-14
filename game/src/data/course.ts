@@ -60,6 +60,11 @@ export interface CourseJson {
    * the course. A ball on a cart path or building inside one plays as it lies: no free relief.
    */
   integral?: { name: string; poly: number[][] }[];
+  /**
+   * A private course (developer, 2026-12-14; data/privateCourses.ts): not on the course list, opened
+   * with a code in bonus mode, and its rounds, eagles and hole-outs go on no leaderboard.
+   */
+  private?: boolean;
 }
 
 export interface HeightMeta { cols: number; rows: number; res: number; min: number; max: number; samples: [number, number, number][] }

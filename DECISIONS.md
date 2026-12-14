@@ -1828,3 +1828,42 @@ there should be red stakes around it". course_config `marsh_water_osm` lists suc
 The minimaps still show marshes in the water colour: on a schematic map blue reads as "penalty area".
 Each course was first rebuilt unchanged on the current pipeline, then given the key and pinned to it.
 Crosswater (PR #162) keeps its own fix (developer).
+
+## A private course from a drawing (developer, 2026-12-14)
+
+The developer drew an eight-hole course on a sheet of lined paper and asked for it in the game,
+"in test mode", then: "it can be in the game but you would have to enter a code in the bonus mode
+area so it's basically private and it won't show up on any leaderboards". mysample1 (docs/courses/
+mysample1.md) is built through the normal pipeline from the traced drawing; course_config
+`"private": true` puts `"private": true` in its course.json.
+
+- **Not listed:** `course-lists.mjs` leaves it out of `courses/index.json` (no course screen,
+  daily, par days, cross-country, match, title view or card); `land.py` doesn't add it to the
+  daily rotation.
+- **A code in bonus mode:** a "code" button at the bottom of bonus mode opens a box; a right code
+  (`src/data/privateCourses.ts`, kept as FNV-1a hashes so the script doesn't spell it out; mysample1's
+  is "sketch") adds the course to `settings.unlocked` on this device, and bonus mode shows a button
+  for each opened course. It goes to the new-round screen (tees, round length, difficulty); the
+  course isn't remembered as the last course played. Private, not secret: the files can be fetched
+  by name.
+- **On no board:** a finished round on a private course goes to a short summary (the card, "a
+  private course: this round is not kept on any leaderboard", title / bonus / play again) and is
+  not saved to this device's board, so it is in no leaderboard, stats tab, "my golf", milestone or
+  handicap, and never sent. Eagles and hole-outs on it are not recorded (`eagleReport.ts`), and the
+  upload queues skip private course ids as well. A round in progress there is saved and resumed
+  like any other. A match can't be set up on it (the new-round screen in match mode goes to the
+  course list).
+- **The tracer** (developer, 2026-12-14: the first trace "is not what my drawing looks like ...
+  you need a better tracing system"): `pipeline/sketch_trace.py <id>` traces a drawn course along
+  the centre of its pen lines, so each edge sits on the line drawn and touching shapes share it.
+  Pen is what is darker than the paper less the darkness of long straight level lines (the ruled
+  lines; a pen stroke crossing one is darker and stays) and of the red margin; stipple dots go;
+  the pen's skeleton is cleaned (marks, spurs, ruled-line stubs), gaps are closed (two line ends
+  pointing at each other, or an end running into a line close ahead; the page edge closes what
+  runs off it), and each shape is the paper between the lines under its seeds or along its path
+  (`data/<id>/sketch/seeds.json`; `erase` for hatching that touches an outline). It writes a
+  photo-beside-trace sheet per quarter of the page to check every shape, and stops on a shape that
+  runs out through a gap. mysample1 was retraced with it and checked shape by shape.
+- `course_play.test.ts` runs the every-course checks on private courses too;
+  `private_course.test.ts` and `tests/e2e/private_course.spec.ts` cover the code, the course and the
+  summary (nothing kept, nothing sent).

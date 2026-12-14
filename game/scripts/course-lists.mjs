@@ -1,6 +1,6 @@
 // The game's two course lists, made from the courses themselves so no course
 // build edits a shared file (docs/reports/course_creation_speedup.md, item 2):
-//   public/courses/index.json      every public/courses/<id>/course.json (not the practice ground)
+//   public/courses/index.json      every public/courses/<id>/course.json (not the practice ground or a private course)
 //   public/sprites/title/index.json the title screen's views (sprites/title/<id>.png), one per place
 // Both are gitignored. Run by the Vite build and dev server (vite.config.ts), by
 // the unit tests (tests/setup/course-lists.ts), by pipeline s10 and by
@@ -50,7 +50,7 @@ export function courseEntries(publicDir = PUBLIC) {
     const f = join(root, id, 'course.json');
     if (!existsSync(f)) continue; // a shared world folder (east_potomac) or leftovers
     const c = JSON.parse(readFileSync(f, 'utf8'));
-    if (c.practice || c.id !== id) continue; // the practice ground has its own button
+    if (c.practice || c.private || c.id !== id) continue; // the practice ground has its own button; a private course opens with a code (bonus mode)
     out.push(entryOf(c, groups));
   }
   return out;

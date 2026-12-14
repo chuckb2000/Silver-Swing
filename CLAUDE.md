@@ -691,18 +691,30 @@ DECISIONS.md with the reason.
     Actions first".
 
 -   **Holiday themes (design chat, 2026-11-13):** branch `design/holidays`,
-    unmerged: from the Saturday before Thanksgiving to the Sunday after, and
+    merged (#127): from the Saturday before Thanksgiving to the Sunday after, and
     12-31 December, the title, every course (restyled at load, no rebuild),
     the golfer, the flag and the music dress up; players can't turn it off
     (`systems/game/holiday.ts`, `ui/holidayArt.ts`, `HolidayFxScene`,
     `assets-src/holiday.py`, `assets-src/music/carols.py`); `?holiday=`
     previews one. DECISIONS.md "Holiday themes".
 
--   **Marshes (design chat, 2026-11-14):** branch `design/marsh`. Every course's water checked
+-   **Marshes (design chat, 2026-11-14):** branch `design/marsh`, merged (#166). Every course's water checked
     against an aerial photo; 34 marsh, wet-meadow and wooded-swamp areas on 11 courses that were
     drawn as open water are now red penalty areas drawn as marsh with red stakes inside the boundary
     (course_config `marsh_water_osm`, `marsh_outside_osm`; `pipeline/marsh_pools.py` for the open
     water in them), the ground outside it. DECISIONS.md "Marshes are drawn as marsh, with red stakes".
+
+-   **A private course from a drawing (design chat, 2026-12-14):** branch `design/mysample1`,
+    unmerged: mysample1, the developer's hand-drawn eight holes (par 30, about 2,500 yd), traced
+    from a photo along the centre of the pen lines (`pipeline/sketch_trace.py`, seeds in
+    `data/mysample1/sketch/seeds.json`) and built by the pipeline (`data/mysample1/make_mysample1.py`);
+    the procedure for the next drawing is `docs/SKETCH_COURSE.md` (`pipeline/sketch_page.py`
+    straightens the photo). Not listed; the
+    code "sketch" in bonus mode opens it on a device (`src/data/privateCourses.ts`, course_config
+    and course.json `private`); its rounds, eagles and hole-outs go on no board. Eleven made-up
+    trees by the creek are dropped: they walled off the 7th green from the end of its fairway
+    (the developer's question; `private_course.test.ts` checks the way stays open). DECISIONS.md
+    "A private course from a drawing"; docs/courses/mysample1.md.
 
 -   **Next task:** Item 1 of the player improvements (swing coach) is on
     `design/coach`, unmerged. Also: the third playtest (putting, yellow
@@ -1776,7 +1788,10 @@ the course list the game offers is made from the courses' own `course.json`
 files (`game/scripts/course-lists.mjs`), so nothing here changes when a course
 lands: `ls docs/courses/` is the list. The first course, Oswego Lake, is
 `docs/courses/oswego_lake.md`; the practice ground is
-`data/practice/make_practice.py` (DECISIONS.md "Player improvements").
+`data/practice/make_practice.py` (DECISIONS.md "Player improvements"). A course drawn by
+hand (a photo of a sketch) is built by `docs/SKETCH_COURSE.md`: straighten the page
+(`pipeline/sketch_page.py`), trace along the pen lines (`pipeline/sketch_trace.py`), check
+every shape against the drawing, then build.
 
 **12. Repository layout**
 

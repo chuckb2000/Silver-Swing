@@ -33,6 +33,7 @@ import { Rng } from '../../src/systems/physics/rng';
 import { simulateShot } from '../../src/systems/physics/sim';
 import { isOB, SURF } from '../../src/systems/physics/surfaces';
 import { COURSES_DIR, loadCourseFiles, meterFor, registry, robotRound, roundCfg } from './helpers';
+import { PRIVATE_COURSES } from '../../src/data/privateCourses';
 
 const DATA_DIR = resolve(__dirname, '../../../data');
 
@@ -153,7 +154,8 @@ function treesOnLine(course: CourseRuntime, hole: number, tee: string): string[]
 
 const ids = dataIds();
 
-for (const info of registry()) {
+// every listed course, and the private ones (src/data/privateCourses.ts)
+for (const info of [...registry(), ...PRIVATE_COURSES]) {
   const id = info.id;
   const ck = checksFor(id, ids.get(id));
   describe(`${id}: the every-course checks`, () => {

@@ -1,0 +1,10 @@
+{
+ "trees": {
+  "pipeline": "8689f4e3c3bbf7efa1f042fcad8a768aa56dc39c",
+  "assets-src": "15dd2067ee1342d132ca0790973f957a0608fb02"
+ },
+ "build_key": "8f8f0af5c95193988af03d2d7489261ed2727a88f9689372ae5e5a6a41d66afe",
+ "commit": "7883a24ec56751f16a2cfed5b40b6dbab1ede92a",
+ "date": "2026-12-14",
+ "note": "the pipeline that built this course's committed files; pipeline/pins.py"
+}

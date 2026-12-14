@@ -447,6 +447,8 @@ def main():
             course["integral"] = integral  # roads, paths, walls played as they lie (no free relief)
         if cfg.get("practice"):
             course["practice"] = True  # the practice ground is opened from its own button, not the course list
+        if cfg.get("private"):
+            course["private"] = True  # opened with a code in bonus mode; off the course list and every board (mysample1)
         write_json(lout / "course.json", course)
 
     # validation report -------------------------------------------------------

@@ -54,6 +54,8 @@ export class SetupScene extends MenuScene {
     const purpose = this.matchMode ? 'match' : 'play';
     if (!app.course) { this.scene.start('courses', { purpose, from: 'title' }); return; } // a course load failed
     const c = app.course.json;
+    // a private course is never a match (its result would go on the "recent" list): choose another
+    if (this.matchMode && c.private) { this.scene.start('courses', { purpose, from: 'match' }); return; }
     const teeName = teeFor(c, app.settings.tees);
     const tee = c.teeSets.find((t) => t.name === teeName) ?? c.teeSets[0];
     let y = y0 + 30;
@@ -127,6 +129,12 @@ export class SetupScene extends MenuScene {
       if (this.matchNote) this.root.add(txt(this, x0 + pw / 2, y + 12, this.matchNote, { origin: [0.5, 0], color: COLORS.red, maxWidth: pw - 12 }));
       const label = offering ? `offer to ${offering.to.slice(0, 10)}` : 'invite a friend';
       this.root.add(new Button(this, x0 + pw - 108, by, 100, 16, this.making ? 'making...' : label, () => void this.makeMatch()));
+      return;
+    }
+    if (c.private) {
+      // a private course (data/privateCourses.ts): no handicap line; its rounds go on no board
+      this.root.add(txt(this, x0 + pw / 2, y + 12, 'a private course: rounds here go on no leaderboard', { origin: [0.5, 0], color: 0x8ec5ff, maxWidth: pw - 12 }));
+      this.root.add(new Button(this, x0 + pw - 98, by, 90, 16, 'tee off', () => this.teeOff()));
       return;
     }
     // the player's handicap (Normal rounds only), filled in once the rounds are counted; no strokes: nobody plays net (developer)

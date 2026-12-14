@@ -15,8 +15,8 @@ import type { PlannedShot } from '../systems/game/round';
 import { recordEagle, recordHoleout, renameEagles, saveSettings } from './store';
 import { saveSnapshot } from './snapshot';
 
-/** Is this hole one for the eagles list? (not in a casual round) */
-export const isListedEagle = (r: Round, score: HoleScore) => !isCasual(r.cfg.settings) && !r.cfg.xc && isEagleScore(score); // cross-country has no par
+/** Is this hole one for the eagles list? (not in a casual round, nor on a private course) */
+export const isListedEagle = (r: Round, score: HoleScore) => !isCasual(r.cfg.settings) && !r.cfg.xc && !r.course.json.private && isEagleScore(score); // cross-country has no par
 
 /** Keep the eagle on this device and send it on. */
 export async function reportEagle(r: Round, score: HoleScore): Promise<EagleEvent | null> {
@@ -36,10 +36,10 @@ const LIE_WORD: Record<string, string> = { fairway_bunker: 'bunker', greenside_b
 /**
  * A hole-out from off the green (a chip-in, a holed approach, an ace) goes on the shared
  * "hole-outs" list with its flight, so it can be watched again (developer, 2026-10-26).
- * Not in a casual round (like eagles); the practice ground and live matches never get here.
+ * Not in a casual round or on a private course (like eagles); the practice ground and live matches never get here.
  */
 export async function reportHoleout(r: Round, score: HoleScore, shot: PlannedShot, sim: SimResult): Promise<HoleOut | null> {
-  if (isCasual(r.cfg.settings) || r.cfg.practice || r.cfg.xc || !score.off || score.made === undefined || !sim.holed) return null;
+  if (isCasual(r.cfg.settings) || r.cfg.practice || r.cfg.xc || r.course.json.private || !score.off || score.made === undefined || !sim.holed) return null;
   const id = roundId(r.cfg);
   const lie = r.lie?.kind ?? 'fairway';
   const h: HoleOut = {
