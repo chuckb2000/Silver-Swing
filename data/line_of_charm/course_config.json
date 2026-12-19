@@ -1,0 +1,116 @@
+{
+  "id": "line_of_charm",
+  "name": "Line of Charm",
+  "location": "designed for the game (made up; no real place)",
+  "state": "--",
+  "architects": "Claude, an original design for the developer (2026-12-19), after MacKenzie, Macdonald, Thomas, Behr, Crump and Flynn",
+  "theme": "pasatiempo",
+  "epsg": 32610,
+  "private": true,
+  "osm_sources": [
+    "raw/line_of_charm.geojson"
+  ],
+  "boundary_name": "Line of Charm",
+  "dtm": {
+    "path": "raw/dtm.tif",
+    "units": "m",
+    "source": "made up by data/line_of_charm/make_line_of_charm.py (no real place)"
+  },
+  "chm": {
+    "path": "raw/chm.tif",
+    "units": "m",
+    "source": "made up by data/line_of_charm/make_line_of_charm.py",
+    "label": "made-up trees"
+  },
+  "world": {
+    "x0": 520000,
+    "y0": 5000000,
+    "width": 1600,
+    "height": 1480,
+    "note": "a made-up property, about 1,435 x 1,390 m inside the boundary, with woods round it"
+  },
+  "tee_sets": [
+    {
+      "name": "Blue",
+      "playable": true,
+      "rating": 0,
+      "slope": 0,
+      "total_yd": 6723
+    },
+    {
+      "name": "White",
+      "playable": true,
+      "rating": 0,
+      "slope": 0,
+      "total_yd": 6268
+    },
+    {
+      "name": "Red",
+      "playable": true,
+      "rating": 0,
+      "slope": 0,
+      "total_yd": 5344
+    }
+  ],
+  "default_tee": "Blue",
+  "scorecard_source": "made up with the design (design.py): pars and stroke index as designed, yardages measured from the tee boxes along the hole lines as s06 measures them",
+  "penalty_default": "red",
+  "driving_range_is_ob": false,
+  "waste_sand": true,
+  "green_tilt": [
+    {
+      "hole": 3,
+      "max_tilt": 0.024,
+      "min_tilt": 0.022,
+      "bumps": 0,
+      "note": "the Redan: the green falls to the back left at 2.4 %"
+    },
+    {
+      "hole": 5,
+      "bumps": 2,
+      "note": "the Sahara's small crowned green: two undulations",
+      "max_tilt": 0.025
+    },
+    {
+      "hole": 10,
+      "max_tilt": 0.027,
+      "min_tilt": 0.024,
+      "bumps": 0,
+      "note": "the Eden: back to front, the slope is the green's defence"
+    },
+    {
+      "hole": 12,
+      "bumps": 2,
+      "note": "the Short: a small green with movement in it",
+      "max_tilt": 0.025
+    },
+    {
+      "hole": 16,
+      "max_tilt": 0.02,
+      "note": "the Heroic: a gentle fall towards the lake"
+    }
+  ],
+  "green_tiers": [
+    {
+      "hole": 6,
+      "drop_m": 0.6,
+      "width_m": 3.0,
+      "low_side": "front",
+      "line_frac": 0.45,
+      "pin": "upper_tier",
+      "note": "the Long: a two-tier green, the front tier 0.6 m below the back"
+    },
+    {
+      "hole": 15,
+      "drop_m": 0.7,
+      "width_m": 3.0,
+      "low_side": "left",
+      "pin": "upper_tier",
+      "note": "the Double Plateau: the left plateau 0.7 m below the right"
+    }
+  ],
+  "attribution": [
+    "Course designed for the game by Claude (no real place)"
+  ],
+  "notes": "A private course (2026-12-19): not on the course list, opened with a code in bonus mode, never on a leaderboard (s10 `private`; DECISIONS.md \"A private course from a drawing\", \"Line of Charm\"). The design and its reasons are design.py and docs/courses/line_of_charm.md."
+}

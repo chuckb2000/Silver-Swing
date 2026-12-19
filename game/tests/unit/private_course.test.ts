@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { CourseJson } from '../../src/data/course';
 import { codeHash, courseForCode, isPrivateId, PRIVATE_COURSES, unlockedCourses } from '../../src/data/privateCourses';
+import { CLUBS } from '../../src/data/clubs';
 import { isListedEagle } from '../../src/save/eagleReport';
 import { Round } from '../../src/systems/game/round';
 import { Rng } from '../../src/systems/physics/rng';
@@ -26,6 +27,8 @@ describe('private courses', () => {
     expect(courseForCode('')).toBeNull();
     expect(courseForCode('   ')).toBeNull();
     expect(codeHash('sketch')).toBe(0x5488dd89);
+    expect(courseForCode('Charm')?.id).toBe('line_of_charm');
+    expect(codeHash('charm')).toBe(0x5fa96950);
   });
 
   it('the opened list keeps known courses only, in order', () => {
@@ -157,5 +160,73 @@ describe('mysample1: the creek trees leave the way open', () => {
       if (!ok) blocked.push(`${x},${y}`);
     }
     expect(blocked).toEqual([]);
+  });
+});
+
+// Line of Charm (design chat, 2026-12-19) is an original eighteen after the classics, and its holes are
+// built round choices (docs/courses/line_of_charm.md). With a perfect strike in calm air, the choices
+// pay the way the design says: the bold line is shorter, the safe one costs something.
+describe('Line of Charm: the bold lines pay', () => {
+  const course = loadCourseFiles('line_of_charm');
+  const T = course.terrain;
+  const calm = { dir: 0, mph: 0, vx: 0, vy: 0 };
+  const deg = Math.PI / 180;
+  const start = (n: number, at?: { x: number; y: number }) => {
+    const r = new Round(course, { ...roundCfg(course, [n]), tee: 'Blue' });
+    r.startHole(0);
+    r.wind = calm;
+    if (at) { r.ball = { x: at.x, y: at.y, teedUp: false }; r.refreshLie(); }
+    return r;
+  };
+  const hit = (r: Round, clubId: string, aim: number) => {
+    const sim = simulateShot(T, course.obstacles, r.plan(clubId, aim, meterFor(1, 0, false), 0, 1).spec, new Rng(3));
+    const g = r.hole.greenCenter;
+    return { end: sim.end, surf: sim.restSurface, toGreen: Math.hypot(sim.end.x - g[0], sim.end.y - g[1]) };
+  };
+  const towards = (r: Round, x: number, y: number) => Math.atan2(y - r.ball.y, x - r.ball.x);
+  const atGreen = (r: Round) => towards(r, r.hole.greenCenter[0], r.hole.greenCenter[1]);
+
+  it('18, the Cape: the more of the bay carried, the shorter the second; round it, the driver finds the corner bunker', () => {
+    const west = Math.PI; // the first leg runs due west; the bay is on the left
+    const safe = hit(start(18), 'dr', west);
+    expect(safe.surf).toBe(SURF.bunker);
+    const bold = [4, 8, 12].map((k) => hit(start(18), 'dr', west + k * deg));
+    for (const b of bold) expect(b.surf).toBe(SURF.fairway);
+    expect(bold[0].toGreen).toBeGreaterThan(bold[1].toGreen);
+    expect(bold[1].toGreen).toBeGreaterThan(bold[2].toGreen);
+    expect(bold[2].toGreen).toBeLessThan(safe.toGreen - 15);
+  });
+
+  it('2, the Cardinal: cutting the first corner over the waste gains 25 m or more', () => {
+    const r = start(2);
+    const line = towards(r, 345, 910);
+    const straight = hit(r, 'dr', line);
+    const cut = hit(start(2), 'dr', line - 10 * deg);
+    expect(cut.surf).toBe(SURF.fairway);
+    expect(cut.toGreen).toBeLessThan(straight.toGreen - 25);
+  });
+
+  it('5, Sahara: the driver carries the waste; a 3-wood at the green finds it; round it to the right stays dry', () => {
+    const dr = hit(start(5), 'dr', atGreen(start(5)));
+    expect(dr.surf).toBe(SURF.fairway);
+    expect(dr.toGreen).toBeLessThan(80);
+    expect(hit(start(5), '3w', atGreen(start(5))).surf).toBe(SURF.waste);
+    expect(hit(start(5), '3w', atGreen(start(5)) - 10 * deg).surf).toBe(SURF.fairway);
+  });
+
+  it("7: the game's drive stays short of Hell's Half Acre; from there a 7-iron carries it, a 9-iron doesn't", () => {
+    const r = start(7);
+    const drive = hit(r, 'dr', r.defaultAim(CLUBS[0], 1));
+    expect(drive.surf).toBe(SURF.fairway);
+    const club = (id: string) => CLUBS.find((c) => c.id === id)!;
+    const r7 = start(7, drive.end);
+    expect(hit(r7, '7i', r7.lineAim(club('7i'), 1)).surf).toBe(SURF.fairway);
+    const r9 = start(7, drive.end);
+    expect(hit(r9, '9i', r9.lineAim(club('9i'), 1)).surf).toBe(SURF.waste);
+  });
+
+  it('3, the Redan: a 7-iron landed short of the middle runs on and stays; a 6-iron flown to the middle runs off', () => {
+    expect(hit(start(3), '7i', atGreen(start(3))).surf).toBe(SURF.green);
+    expect(hit(start(3), '6i', atGreen(start(3))).surf).not.toBe(SURF.green);
   });
 });

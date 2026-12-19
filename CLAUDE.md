@@ -705,7 +705,7 @@ DECISIONS.md with the reason.
     water in them), the ground outside it. DECISIONS.md "Marshes are drawn as marsh, with red stakes".
 
 -   **A private course from a drawing (design chat, 2026-12-14):** branch `design/mysample1`,
-    unmerged: mysample1, the developer's hand-drawn eight holes (par 30, about 2,500 yd), traced
+    merged (#167): mysample1, the developer's hand-drawn eight holes (par 30, about 2,500 yd), traced
     from a photo along the centre of the pen lines (`pipeline/sketch_trace.py`, seeds in
     `data/mysample1/sketch/seeds.json`) and built by the pipeline (`data/mysample1/make_mysample1.py`);
     the procedure for the next drawing is `docs/SKETCH_COURSE.md` (`pipeline/sketch_page.py`
@@ -715,6 +715,14 @@ DECISIONS.md with the reason.
     trees by the creek are dropped: they walled off the 7th green from the end of its fairway
     (the developer's question; `private_course.test.ts` checks the way stays open). DECISIONS.md
     "A private course from a drawing"; docs/courses/mysample1.md.
+
+-   **Line of Charm (design chat, 2026-12-19):** branch `design/line-of-charm`, unmerged: an
+    original eighteen designed for the developer after a study of golf architecture (MacKenzie,
+    Macdonald and Raynor, Thomas, Behr; the top American courses), par 71, 6,723 yd, on a made-up
+    property (`data/line_of_charm/design.py`, built by `make_line_of_charm.py` and the pipeline).
+    Private like mysample1: code "charm" in bonus mode, nothing on a board. Each hole's strategy was
+    checked in the physics (`private_course.test.ts` "Line of Charm: the bold lines pay").
+    DECISIONS.md "Line of Charm, an original course"; docs/courses/line_of_charm.md.
 
 -   **Next task:** Item 1 of the player improvements (swing coach) is on
     `design/coach`, unmerged. Also: the third playtest (putting, yellow

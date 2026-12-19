@@ -1867,3 +1867,35 @@ mysample1.md) is built through the normal pipeline from the traced drawing; cour
 - `course_play.test.ts` runs the every-course checks on private courses too;
   `private_course.test.ts` and `tests/e2e/private_course.spec.ts` cover the code, the course and the
   summary (nothing kept, nothing sent).
+
+## Line of Charm, an original course (developer, 2026-12-19)
+
+The developer: "I want you to design a course for me as a private course like the course I
+designed (requires a code). I want you to study great golf architecture, the best courses in
+America, and what makes them great. Read literature on golf course design ... then come up with
+your own golf course design, fulfilling what you learned in your study." Line of Charm
+(docs/courses/line_of_charm.md) is the result: an original 18 on a made-up property, par 71,
+6,723 yd from the Blue tees, private like mysample1 (code "charm"; nothing on a board).
+
+- **Built like the practice ground and mysample1:** `data/line_of_charm/design.py` is the whole
+  design (routing, per-hole lines, tees, fairway widths, bunkers, waste, greens and features, each
+  hole's idea and the course it comes from); `make_line_of_charm.py` makes the raw inputs (an
+  Overpass-style GeoJSON, a made-up DTM and CHM, the card) and the normal pipeline builds it. No new
+  pipeline keys or code; theme `pasatiempo`.
+- **The design follows the study:** strategy over penalty (every hazard has a way round; the bold
+  line, Max Behr's "line of charm", is shorter or opens the green), MacKenzie's principles (two
+  loops of nine from the clubhouse, four par 3s of different lengths, two or three drive-and-pitch
+  holes, heroic carries with an alternative), Macdonald and Raynor's ideal holes where they fit
+  (Redan, Principal's Nose, Sahara, Road, Short, Punchbowl, Double Plateau, Leven, Cape), Jones's
+  par 5s reachable by two excellent shots, a drivable par 4 after Thomas's 10th at Riviera.
+- **Tuned in the game's physics, not on paper:** each hole's choice was played with perfect
+  strikes in calm air and the design changed until it worked. The 18th's lake became a bay on the
+  inside of the dogleg, with its shore on a diagonal and a corner bunker for the safe driver (the
+  first version was a dogleg past the lake's tip, where carrying more water gained nothing); the
+  ground round the bay was lowered and its bank kept short so a drive that clears the water
+  stays up. Hell's Half Acre on 7 was moved past the reach of a driver. The Redan's tilt is 2.4 %
+  (2.8 % gave nothing more and made putting harder). `private_course.test.ts` "Line of Charm: the
+  bold lines pay" keeps these choices (18, 2, 5, 7, 3).
+- **Trees** are kept off every line of play, approach and green surround, with one exception on
+  purpose: the oak on the inside of 10's corner, which stymies an approach from the right at
+  165-180 m.
