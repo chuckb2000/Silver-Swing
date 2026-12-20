@@ -11,7 +11,10 @@
 //   - on putting surface no steeper than 3 % within a club-length around the
 //     cup (the green model tilts 1-3 % with undulations up to 1.5 %; real
 //     superintendents keep hole locations under about 3 % at these speeds),
-//   - at least 15 ft from every other location on the green.
+//   - at least 15 ft from every other location on the green,
+//   - at least 3 m from any part of the green steeper than 8 % (a tier's face, a
+//     ridge: design chat, 2026-12-19, after an audit of Line of Charm; a cup at the
+//     foot or the lip of a tier is one no greenkeeper cuts).
 // Among those, the extra pins are picked for interest: spread over the green
 // (front / back / left / right of the line in), tucked near a bunker or water,
 // near an edge, or on a gentle slope that makes the putt break.
@@ -27,6 +30,8 @@ export const PIN_EDGE_MIN_M = 3.048; // never closer than 10 ft
 export const PIN_MAX_SLOPE = 0.03; // steepest grade around the cup
 export const PIN_MIN_SEP_M = 4.572; // 15 ft between two locations on a green
 export const PIN_EXTRA = 3; // extra locations per green, besides the centre pin
+export const PIN_STEEP = 0.08; // a slope this steep (a tier's face, a ridge) ...
+export const PIN_STEEP_CLEAR_M = 3; // ... keeps every cup this far away
 
 export type PinDepth = 'front' | 'middle' | 'back';
 export type PinSide = 'left' | 'centre' | 'right';
@@ -71,6 +76,20 @@ export function slopeAround(g: GreenModel, x: number, y: number, r = 1.14): numb
     worst = Math.max(worst, Math.hypot(gx, gy));
   }
   return worst;
+}
+
+/** Points of the green (0.5 m grid) steeper than PIN_STEEP: a tier's face or a ridge. */
+export function steepPoints(g: GreenModel): { x: number; y: number }[] {
+  const p = g.poly, out: { x: number; y: number }[] = [], h = 0.25;
+  for (let y = Math.floor(p.minY) + 0.25; y <= p.maxY; y += 0.5) {
+    for (let x = Math.floor(p.minX) + 0.25; x <= p.maxX; x += 0.5) {
+      if (!p.contains(x, y)) continue;
+      const gx = (g.shaped(x + h, y) - g.shaped(x - h, y)) / (2 * h);
+      const gy = (g.shaped(x, y + h) - g.shaped(x, y - h)) / (2 * h);
+      if (Math.hypot(gx, gy) > PIN_STEEP) out.push({ x, y });
+    }
+  }
+  return out;
 }
 
 /** Bunker, water and out-of-bounds cells (1 m) within 10 m of a green, outside it. */
@@ -184,6 +203,8 @@ export function pinSpots(course: CourseRuntime, hole: HoleJson, tee: string): Pi
   const ownHalf = (x: number, y: number) => others.every(([ox, oy]) => Math.hypot(x - px0, y - py0) < Math.hypot(x - ox, y - oy));
   const area = p.area();
   const step = area > 1500 ? 1 : 0.5;
+  const steep = steepPoints(g);
+  const nearSteep = (x: number, y: number) => steep.some((q) => Math.hypot(q.x - x, q.y - y) < PIN_STEEP_CLEAR_M);
   // candidates on a grid over the green, with their edge distance and slope (the same for every margin tried)
   const grid: { x: number; y: number; edge: number; slope: number; hz: { d: number; water: boolean } }[] = [];
   for (let y = Math.ceil(p.minY / step) * step; y <= p.maxY; y += step) {
@@ -193,7 +214,7 @@ export function pinSpots(course: CourseRuntime, hole: HoleJson, tee: string): Pi
       if (edge < PIN_EDGE_MIN_M) continue;
       if (course.obstacles.hidesPoint(x, y)) continue; // a cup the player couldn't see behind a tree on the course view
       const slope = slopeAround(g, x, y);
-      if (slope > PIN_MAX_SLOPE) continue;
+      if (slope > PIN_MAX_SLOPE || nearSteep(x, y)) continue;
       grid.push({ x, y, edge, slope, hz: hazardDistance(cells, x, y) });
     }
   }

@@ -716,6 +716,12 @@ DECISIONS.md with the reason.
     (the developer's question; `private_course.test.ts` checks the way stays open). DECISIONS.md
     "A private course from a drawing"; docs/courses/mysample1.md.
 
+-   **Par-3 club and pins (design chat, 2026-12-19):** branch `design/par3-club`, unmerged, from
+    the audit of Line of Charm: off a par 3's tee the suggested club is the one whose perfect stroke
+    finishes nearest the hole (a perfect stroke with it now holds the green at 90 % of the par-3 pins
+    on the courses, 43 % before); no extra pin within 3 m of green slope over 8 % (a tier's face).
+    DECISIONS.md "The par-3 club holds; no cup by a tier".
+
 -   **Next task:** Item 1 of the player improvements (swing coach) is on
     `design/coach`, unmerged. Also: the third playtest (putting, yellow
     misses), the club's printed scorecard and the hole 3 Blue tee box. New courses: a separate chat following docs/COURSE_BUILD.md
@@ -1308,8 +1314,11 @@ launchBall({ aim, curveDeg: handed(curve), carry, club, spin, wind, lie
     lands on flat ground with no wind. Holding Shift gives fine aim.
 
 -   **Club select:** auto-picks the club whose full carry is closest to
-    the distance to the pin (adjusted for lie). Override with W/S or the
-    mouse wheel. Lie restrictions apply (7.4).
+    the distance to the pin (adjusted for lie). Off a par 3's tee it picks,
+    of the clubs that carry about the distance, the one whose perfect full
+    stroke at the pin finishes nearest the hole in calm air (design chat,
+    2026-12-19; DECISIONS.md "The par-3 club holds; no cup by a tier").
+    Override with W/S or the mouse wheel. Lie restrictions apply (7.4).
 
 -   **Spin:** a ball icon. Click its top for topspin (more roll) or its
     bottom for backspin (check/stop). Keys Q/E.

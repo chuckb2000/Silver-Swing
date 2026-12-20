@@ -347,10 +347,55 @@ export class Round {
       // in gorse every club carries the same capped distance: take the shortest (a wedge to hack out)
       if (err < bestErr || (this.lie.carryCap !== undefined && err <= bestErr + 1e-9)) { bestErr = err; best = c; }
     }
-    return this.teeLayUp(best);
+    return this.holdingClub(this.teeLayUp(best));
   }
 
   private layUps = new Map<string, Club>();
+  private holds = new Map<string, Club>();
+
+  /**
+   * Off a par 3's tee: of the clubs that carry about the distance, the one whose perfect full stroke at
+   * the pin, in calm air, finishes nearest the hole, on the green and dry (design chat, 2026-12-19, after
+   * an audit of Line of Charm: the club for the carry ran through firm, tilted and tiered greens, and flew
+   * the green on a downhill hole). Like the landing marker it leaves the wind to the player, who can still
+   * take any club. Another club has to finish half a metre nearer than the club for the carry.
+   */
+  private holdingClub(best: Club): Club {
+    if (!this.par3Tee() || best.kind === 'putter' || this.lie.carryCap !== undefined) return best;
+    const key = `${this.holeNumber}:${this.ball.x.toFixed(1)},${this.ball.y.toFixed(1)}:${this.pin.x.toFixed(2)},${this.pin.y.toFixed(2)}:${best.id}`;
+    const hit = this.holds.get(key);
+    if (hit) return hit;
+    const d = this.distToPin();
+    const aim = Math.atan2(this.pin.y - this.ball.y, this.pin.x - this.ball.x);
+    // how far from the hole a perfect full stroke finishes: off the green counts 12 m more; through a tree's
+    // crown on the way (any pass counts, as for the default aim), into water or out of bounds, 1000
+    const finish = (c: Club): number => {
+      const spec = this.flightSpec(c, aim, this.perfectStrike(c, 1), 0, { vx: 0, vy: 0 });
+      const sim = simulateShot(this.course.terrain, this.course.obstacles, spec, new AlwaysRng(1));
+      if (sim.hitTree) return 1000;
+      if (sim.holed) return 0;
+      const e = sim.end, s = sim.restSurface;
+      if (sim.inWater || isWater(s) || isOB(s) || !this.course.boundary.contains(e.x, e.y)) return 1000;
+      return Math.hypot(e.x - this.pin.x, e.y - this.pin.y) + (this.onHoleGreen(e) ? 0 : 12);
+    };
+    const own = finish(best);
+    let pick = best, pickV = own;
+    for (const c of this.allowedClubs()) {
+      if (c.kind === 'putter' || c.id === best.id) continue;
+      const carry = this.fullCarry(c);
+      if (carry < 0.8 * d || carry > 1.06 * d) continue;
+      const v = finish(c);
+      if (v < pickV) { pick = c; pickV = v; }
+    }
+    if (pickV > own - 0.5) pick = best;
+    this.holds.set(key, pick);
+    return pick;
+  }
+
+  /** Off a par 3's tee (not the practice ground or a cross-country leg): the club is picked by where it finishes, aimed at the pin. */
+  private par3Tee(): boolean {
+    return this.ball.teedUp && this.hole.par === 3 && !this.cfg.practice && !this.cfg.xc;
+  }
 
   /**
    * Off the tee of a par 4 or 5: when the club for the distance can't be kept dry or in bounds on any
@@ -438,7 +483,8 @@ export class Round {
     const b = this.ball;
     const carry = c.kind === 'putter' ? Infinity : this.carryFor(c, scale);
     const d = this.distToPin();
-    if (carry >= d * 0.92) return Math.atan2(this.pin.y - b.y, this.pin.x - b.x);
+    // at the pin when in range, and always off a par 3's tee, where the club that holds lands short and runs on
+    if (carry >= d * 0.92 || this.par3Tee()) return Math.atan2(this.pin.y - b.y, this.pin.x - b.x);
     const line = this.tee.centerline;
     // walk the centre line from the point nearest the ball until we are `carry` away
     let bestSeg = 0, bestT = 0, bestD = Infinity;

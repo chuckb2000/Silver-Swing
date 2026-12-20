@@ -4,7 +4,7 @@
 // close to the edge"); and every round gets a mix of pin positions.
 import { describe, expect, it } from 'vitest';
 import { courseHoleFor, Round } from '../../src/systems/game/round';
-import { coursePins, PIN_EDGE_MIN_M, PIN_EDGE_PREFERRED_M, PIN_MAX_SLOPE, PIN_MIN_SEP_M, pinSheet, roundPins, slopeAround } from '../../src/systems/game/pins';
+import { coursePins, PIN_EDGE_MIN_M, PIN_EDGE_PREFERRED_M, PIN_MAX_SLOPE, PIN_MIN_SEP_M, PIN_STEEP_CLEAR_M, pinSheet, roundPins, slopeAround, steepPoints } from '../../src/systems/game/pins';
 import { loadCourseFiles, registry, roundCfg } from './helpers';
 
 const courses = registry().map((c) => ({ id: c.id, course: loadCourseFiles(c.id) }));
@@ -18,6 +18,7 @@ describe('hole locations on every green', () => {
         const h = course.json.holes[i];
         const g = course.terrain.greens.find((m) => m.def.id === h.greenId)!;
         const tag = `${id} hole ${h.number}`;
+        const steep = steepPoints(g); // a tier's face or a ridge (over 8 %): no cup within 3 m of it
         expect(spots[0].centre, tag).toBe(true);
         expect([spots[0].x, spots[0].y], tag).toEqual(h.pin);
         expect(spots.length, `${tag}: locations`).toBeGreaterThanOrEqual(3);
@@ -26,6 +27,7 @@ describe('hole locations on every green', () => {
           expect(g.poly.contains(s.x, s.y), `${tag} on the green`).toBe(true);
           expect(g.poly.edgeDistance(s.x, s.y), `${tag} 10 ft from the edge`).toBeGreaterThanOrEqual(PIN_EDGE_MIN_M - 1e-6);
           if (!s.centre) expect(slopeAround(g, s.x, s.y), `${tag} slope`).toBeLessThanOrEqual(PIN_MAX_SLOPE + 1e-9);
+          if (!s.centre) expect(steep.some((q) => Math.hypot(q.x - s.x, q.y - s.y) < PIN_STEEP_CLEAR_M), `${tag} clear of a tier`).toBe(false);
         }
         for (let a = 0; a < spots.length; a++) for (let b = a + 1; b < spots.length; b++) {
           expect(Math.hypot(spots[a].x - spots[b].x, spots[a].y - spots[b].y), `${tag} apart`).toBeGreaterThanOrEqual(PIN_MIN_SEP_M - 1e-6);
