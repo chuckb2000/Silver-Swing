@@ -1867,3 +1867,25 @@ mysample1.md) is built through the normal pipeline from the traced drawing; cour
 - `course_play.test.ts` runs the every-course checks on private courses too;
   `private_course.test.ts` and `tests/e2e/private_course.spec.ts` cover the code, the course and the
   summary (nothing kept, nothing sent).
+
+## The par-3 club holds; no cup by a tier (design chat, 2026-12-19)
+
+From the developer's audit of Line of Charm (its plan items 8 and the Tier 3 pin rule), made for
+every course, so on its own branch.
+
+- **The club off a par 3's tee** is picked by where a perfect full stroke at the pin finishes in calm
+  air, among the clubs that carry 80-106 % of the distance (`round.ts` `holdingClub`): nearest the
+  hole, with 12 m added for a finish off the green; a flight through a tree's crown, water or out of
+  bounds rules a club out; another club must finish half a metre nearer than the club for the carry.
+  The spec's pick by carry alone lands the ball by the pin and lets it run on: over the 1,535 par-3
+  pin positions on the courses, a perfect stroke with it stayed on the green 665 times; with the new
+  pick 1,384 (median 11 m from the hole before, 4 m now), and it went in the water 7 times before,
+  once now. It changes the club at 1,087 of them, usually by one. Like the landing marker it leaves
+  the wind to the player. Off a par 3's tee the default aim is the pin (the club may land short and
+  run on); elsewhere nothing changes, and the player can always take another club. The same idea
+  could serve approach shots; not done.
+- **No cup by a tier:** an extra pin is at least 3 m from any part of the green steeper than 8 %
+  (`pins.ts` `steepPoints`, `PIN_STEEP`, `PIN_STEEP_CLEAR_M`): a cup at the lip or the foot of a
+  tier is one no greenkeeper cuts. On the courses on main it moves the extra pins of two tiered
+  greens, Highland Links 9 and Langston 13; the centre pin is the course's and stays.
+

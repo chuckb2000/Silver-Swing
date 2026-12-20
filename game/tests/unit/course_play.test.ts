@@ -108,7 +108,10 @@ function treeOnShot(course: CourseRuntime, hole: number, tee: string, aimAt?: 'l
   const base = r.lineAim(club, scale);
   const b = r.ball;
   let aim = base;
-  if (aimAt === 'fairway' && r.fullCarry(club) * scale < 0.92 * r.distToPin()) {
+  if (aimAt === 'fairway' && r.hole.par === 3) {
+    // off a par 3's tee the game aims at the pin, and its club may land short and run on (round.ts holdingClub)
+    aim = Math.atan2(r.pin.y - b.y, r.pin.x - b.x);
+  } else if (aimAt === 'fairway' && r.fullCarry(club) * scale < 0.92 * r.distToPin()) {
     // the middle of the fairway run nearest the line, where the drive lands
     const carry = r.fullCarry(club) * scale;
     const lx = b.x + Math.cos(base) * carry, ly = b.y + Math.sin(base) * carry;
