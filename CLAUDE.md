@@ -718,12 +718,15 @@ DECISIONS.md with the reason.
 
 -   **Line of Charm (design chat, 2026-12-19):** branch `design/line-of-charm`, unmerged: an
     original eighteen designed for the developer after a study of golf architecture (MacKenzie,
-    Macdonald and Raynor, Thomas, Behr; the top American courses), par 71, 6,723 yd, on a made-up
+    Macdonald and Raynor, Thomas, Behr; the top American courses), par 71, 6,811 yd, on a made-up
     property (`data/line_of_charm/design.py`, built by `make_line_of_charm.py` and the pipeline).
-    Private like mysample1: code "charm" in bonus mode, nothing on a board. Each hole's strategy was
-    checked in the physics (`private_course.test.ts` "Line of Charm: the bold lines pay").
-    DECISIONS.md "Line of Charm, an original course"; docs/courses/line_of_charm.md.
-
+    Private like mysample1: code "charm" in bonus mode, nothing on a board. Reworked the same day
+    after the developer's audit (short grass that moves the ball, gorse in the waste, Hell's Half
+    Acre moved, real hazards on the bold lines, tiered and turned greens, level water with graded
+    banks); each hole's strategy is checked in the physics (`private_course.test.ts` "Line of Charm:
+    the bold lines pay"). The game-wide items (the par-3 club, a pin rule) are on
+    `design/par3-club`, also unmerged. DECISIONS.md "Line of Charm, an original course" and "...
+    reworked after an audit"; docs/courses/line_of_charm.md.
 -   **Next task:** Item 1 of the player improvements (swing coach) is on
     `design/coach`, unmerged. Also: the third playtest (putting, yellow
     misses), the club's printed scorecard and the hole 3 Blue tee box. New courses: a separate chat following docs/COURSE_BUILD.md

@@ -21,6 +21,7 @@
   "building": 14,
   "range": 15,
   "ob_sand": 16,
+  "gorse": 17,
   "waste": 18
  },
  "ob_ids": [
@@ -33,23 +34,24 @@
   16
  ],
  "area_m2": {
-  "ob": 315154,
-  "rough": 1394641,
-  "fairway": 194994,
-  "fringe": 2570,
-  "green": 10539,
-  "tee": 10865,
-  "bunker": 5511,
-  "water": 117687,
-  "cartpath": 0,
-  "woods": 172738,
+  "ob": 304554,
+  "rough": 1434191,
+  "fairway": 210571,
+  "fringe": 2719,
+  "green": 11727,
+  "tee": 3779,
+  "bunker": 6265,
+  "water": 125314,
+  "cartpath": 178,
+  "woods": 146622,
   "ob_road": 0,
-  "ob_water": 951,
-  "ob_woods": 82322,
+  "ob_water": 850,
+  "ob_woods": 77254,
   "ob_building": 0,
   "building": 680,
   "range": 0,
   "ob_sand": 0,
-  "waste": 59348
+  "gorse": 20608,
+  "waste": 22689
  }
 }

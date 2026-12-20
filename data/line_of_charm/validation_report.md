@@ -6,61 +6,61 @@ Measured from the centre of the assigned tee polygon, through the golf=hole line
 
 | hole | par | tee set | card yd | measured yd | diff yd | diff % | status | adjusted yd | adj. diff % | adj. status |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 4 | Blue | 404 | 401.5 | -2.5 | -0.6% | pass | 401.5 | -0.6% | pass |
-| 1 | 4 | White | 376 | 377.2 | +1.2 | +0.3% | pass | 377.2 | +0.3% | pass |
-| 1 | 4 | Red | 316 | 316.0 | +0.0 | +0.0% | pass | 316.0 | +0.0% | pass |
-| 2 | 5 | Blue | 519 | 523.7 | +4.7 | +0.9% | pass | 523.7 | +0.9% | pass |
-| 2 | 5 | White | 489 | 488.7 | -0.3 | -0.1% | pass | 488.7 | -0.1% | pass |
-| 2 | 5 | Red | 423 | 420.5 | -2.5 | -0.6% | pass | 420.5 | -0.6% | pass |
-| 3 | 3 | Blue | 166 | 166.3 | +0.3 | +0.2% | pass | 166.3 | +0.2% | pass |
-| 3 | 3 | White | 153 | 153.2 | +0.2 | +0.1% | pass | 153.2 | +0.1% | pass |
-| 3 | 3 | Red | 134 | 133.7 | -0.3 | -0.3% | pass | 133.7 | -0.3% | pass |
-| 4 | 4 | Blue | 445 | 449.7 | +4.7 | +1.1% | pass | 449.7 | +1.1% | pass |
-| 4 | 4 | White | 414 | 408.1 | -5.9 | -1.4% | pass | 408.1 | -1.4% | pass |
+| 1 | 4 | Blue | 437 | 436.6 | -0.4 | -0.1% | pass | 436.6 | -0.1% | pass |
+| 1 | 4 | White | 410 | 411.4 | +1.4 | +0.3% | pass | 411.4 | +0.3% | pass |
+| 1 | 4 | Red | 349 | 348.1 | -0.9 | -0.3% | pass | 348.1 | -0.3% | pass |
+| 2 | 5 | Blue | 518 | 518.3 | +0.3 | +0.1% | pass | 518.3 | +0.1% | pass |
+| 2 | 5 | White | 483 | 483.4 | +0.4 | +0.1% | pass | 483.4 | +0.1% | pass |
+| 2 | 5 | Red | 418 | 417.7 | -0.3 | -0.1% | pass | 417.7 | -0.1% | pass |
+| 3 | 3 | Blue | 166 | 166.2 | +0.2 | +0.1% | pass | 166.2 | +0.1% | pass |
+| 3 | 3 | White | 152 | 152.0 | +0.0 | +0.0% | pass | 152.0 | +0.0% | pass |
+| 3 | 3 | Red | 131 | 131.3 | +0.3 | +0.2% | pass | 131.3 | +0.2% | pass |
+| 4 | 4 | Blue | 445 | 445.1 | +0.1 | +0.0% | pass | 445.1 | +0.0% | pass |
+| 4 | 4 | White | 412 | 412.3 | +0.3 | +0.1% | pass | 412.3 | +0.1% | pass |
 | 4 | 4 | Red | 349 | 348.8 | -0.2 | -0.0% | pass | 348.8 | -0.0% | pass |
 | 5 | 4 | Blue | 331 | 331.1 | +0.1 | +0.0% | pass | 331.1 | +0.0% | pass |
 | 5 | 4 | White | 305 | 304.8 | -0.2 | -0.1% | pass | 304.8 | -0.1% | pass |
 | 5 | 4 | Red | 266 | 266.0 | +0.0 | +0.0% | pass | 266.0 | +0.0% | pass |
-| 6 | 3 | Blue | 225 | 225.5 | +0.5 | +0.2% | pass | 225.5 | +0.2% | pass |
-| 6 | 3 | White | 206 | 205.8 | -0.2 | -0.1% | pass | 205.8 | -0.1% | pass |
-| 6 | 3 | Red | 173 | 173.0 | +0.0 | +0.0% | pass | 173.0 | +0.0% | pass |
+| 6 | 3 | Blue | 225 | 225.4 | +0.4 | +0.2% | pass | 225.4 | +0.2% | pass |
+| 6 | 3 | White | 205 | 204.7 | -0.3 | -0.2% | pass | 204.7 | -0.2% | pass |
+| 6 | 3 | Red | 171 | 170.8 | -0.2 | -0.1% | pass | 170.8 | -0.1% | pass |
 | 7 | 5 | Blue | 596 | 595.6 | -0.4 | -0.1% | pass | 595.6 | -0.1% | pass |
-| 7 | 5 | White | 556 | 560.6 | +4.6 | +0.8% | pass | 560.6 | +0.8% | pass |
-| 7 | 5 | Red | 482 | 484.6 | +2.6 | +0.5% | pass | 484.6 | +0.5% | pass |
-| 8 | 4 | Blue | 446 | 443.1 | -2.9 | -0.6% | pass | 443.1 | -0.6% | pass |
-| 8 | 4 | White | 409 | 409.3 | +0.3 | +0.1% | pass | 409.3 | +0.1% | pass |
-| 8 | 4 | Red | 348 | 349.5 | +1.5 | +0.4% | pass | 349.5 | +0.4% | pass |
-| 9 | 4 | Blue | 280 | 280.0 | +0.0 | +0.0% | pass | 280.0 | +0.0% | pass |
-| 9 | 4 | White | 264 | 266.4 | +2.4 | +0.9% | pass | 266.4 | +0.9% | pass |
+| 7 | 5 | White | 556 | 556.3 | +0.3 | +0.1% | pass | 556.3 | +0.1% | pass |
+| 7 | 5 | Red | 482 | 481.9 | -0.1 | -0.0% | pass | 481.9 | -0.0% | pass |
+| 8 | 4 | Blue | 447 | 446.3 | -0.7 | -0.2% | pass | 446.3 | -0.2% | pass |
+| 8 | 4 | White | 410 | 409.9 | -0.1 | -0.0% | pass | 409.9 | -0.0% | pass |
+| 8 | 4 | Red | 349 | 348.7 | -0.3 | -0.1% | pass | 348.7 | -0.1% | pass |
+| 9 | 4 | Blue | 283 | 283.9 | +0.9 | +0.3% | pass | 283.9 | +0.3% | pass |
+| 9 | 4 | White | 266 | 266.4 | +0.4 | +0.2% | pass | 266.4 | +0.2% | pass |
 | 9 | 4 | Red | 227 | 227.0 | +0.0 | +0.0% | pass | 227.0 | +0.0% | pass |
-| 10 | 4 | Blue | 397 | 396.8 | -0.2 | -0.1% | pass | 396.8 | -0.1% | pass |
+| 10 | 4 | Blue | 433 | 432.8 | -0.2 | -0.0% | pass | 432.8 | -0.0% | pass |
 | 10 | 4 | White | 371 | 370.5 | -0.5 | -0.1% | pass | 370.5 | -0.1% | pass |
-| 10 | 4 | Red | 316 | 316.0 | +0.0 | +0.0% | pass | 316.0 | +0.0% | pass |
+| 10 | 4 | Red | 316 | 316.0 | -0.0 | -0.0% | pass | 316.0 | -0.0% | pass |
 | 11 | 4 | Blue | 425 | 424.6 | -0.4 | -0.1% | pass | 424.6 | -0.1% | pass |
-| 11 | 4 | White | 396 | 396.2 | +0.2 | +0.0% | pass | 396.2 | +0.0% | pass |
-| 11 | 4 | Red | 333 | 332.7 | -0.3 | -0.1% | pass | 332.7 | -0.1% | pass |
-| 12 | 3 | Blue | 133 | 133.1 | +0.1 | +0.0% | pass | 133.1 | +0.0% | pass |
-| 12 | 3 | White | 122 | 122.1 | +0.1 | +0.1% | pass | 122.1 | +0.1% | pass |
-| 12 | 3 | Red | 107 | 106.8 | -0.2 | -0.2% | pass | 106.8 | -0.2% | pass |
-| 13 | 5 | Blue | 519 | 518.6 | -0.4 | -0.1% | pass | 518.6 | -0.1% | pass |
-| 13 | 5 | White | 486 | 485.8 | -0.2 | -0.0% | pass | 485.8 | -0.0% | pass |
-| 13 | 5 | Red | 409 | 409.2 | +0.2 | +0.1% | pass | 409.2 | +0.1% | pass |
+| 11 | 4 | White | 396 | 396.2 | +0.2 | +0.1% | pass | 396.2 | +0.1% | pass |
+| 11 | 4 | Red | 333 | 332.8 | -0.2 | -0.1% | pass | 332.8 | -0.1% | pass |
+| 12 | 3 | Blue | 151 | 151.5 | +0.5 | +0.3% | pass | 151.5 | +0.3% | pass |
+| 12 | 3 | White | 137 | 137.3 | +0.3 | +0.2% | pass | 137.3 | +0.2% | pass |
+| 12 | 3 | Red | 122 | 122.0 | +0.0 | +0.0% | pass | 122.0 | +0.0% | pass |
+| 13 | 5 | Blue | 511 | 510.7 | -0.3 | -0.1% | pass | 510.7 | -0.1% | pass |
+| 13 | 5 | White | 478 | 477.9 | -0.1 | -0.0% | pass | 477.9 | -0.0% | pass |
+| 13 | 5 | Red | 401 | 401.3 | +0.3 | +0.1% | pass | 401.3 | +0.1% | pass |
 | 14 | 4 | Blue | 371 | 370.7 | -0.3 | -0.1% | pass | 370.7 | -0.1% | pass |
-| 14 | 4 | White | 349 | 348.8 | -0.2 | -0.1% | pass | 348.8 | -0.1% | pass |
-| 14 | 4 | Red | 299 | 297.3 | -1.7 | -0.6% | pass | 297.3 | -0.6% | pass |
-| 15 | 4 | Blue | 467 | 467.2 | +0.2 | +0.0% | pass | 467.2 | +0.0% | pass |
-| 15 | 4 | White | 432 | 432.2 | +0.2 | +0.0% | pass | 432.2 | +0.0% | pass |
+| 14 | 4 | White | 349 | 348.9 | -0.1 | -0.0% | pass | 348.9 | -0.0% | pass |
+| 14 | 4 | Red | 299 | 298.5 | -0.5 | -0.2% | pass | 298.5 | -0.2% | pass |
+| 15 | 4 | Blue | 467 | 467.1 | +0.1 | +0.0% | pass | 467.1 | +0.0% | pass |
+| 15 | 4 | White | 452 | 451.8 | -0.2 | -0.0% | pass | 451.8 | -0.0% | pass |
 | 15 | 4 | Red | 367 | 366.5 | -0.5 | -0.1% | pass | 366.5 | -0.1% | pass |
-| 16 | 3 | Blue | 191 | 191.2 | +0.2 | +0.1% | pass | 191.2 | +0.1% | pass |
-| 16 | 3 | White | 174 | 173.7 | -0.3 | -0.1% | pass | 173.7 | -0.1% | pass |
-| 16 | 3 | Red | 144 | 143.7 | -0.3 | -0.2% | pass | 143.7 | -0.2% | pass |
+| 16 | 3 | Blue | 194 | 193.8 | -0.2 | -0.1% | pass | 193.8 | -0.1% | pass |
+| 16 | 3 | White | 175 | 175.3 | +0.3 | +0.1% | pass | 175.3 | +0.1% | pass |
+| 16 | 3 | Red | 146 | 146.1 | +0.1 | +0.1% | pass | 146.1 | +0.1% | pass |
 | 17 | 4 | Blue | 348 | 347.5 | -0.5 | -0.1% | pass | 347.5 | -0.1% | pass |
-| 17 | 4 | White | 330 | 330.0 | +0.0 | +0.0% | pass | 330.0 | +0.0% | pass |
+| 17 | 4 | White | 330 | 330.1 | +0.1 | +0.0% | pass | 330.1 | +0.0% | pass |
 | 17 | 4 | Red | 286 | 286.3 | +0.3 | +0.1% | pass | 286.3 | +0.1% | pass |
-| 18 | 4 | Blue | 460 | 460.2 | +0.2 | +0.1% | pass | 460.2 | +0.1% | pass |
-| 18 | 4 | White | 436 | 436.2 | +0.2 | +0.0% | pass | 436.2 | +0.0% | pass |
-| 18 | 4 | Red | 365 | 364.7 | -0.3 | -0.1% | pass | 364.7 | -0.1% | pass |
-| **total** | 213 | | **18335** | **18339** | +4 | +0.0% | | **18339** | +0.0% | |
+| 18 | 4 | Blue | 463 | 462.8 | -0.2 | -0.0% | pass | 462.8 | -0.0% | pass |
+| 18 | 4 | White | 441 | 441.0 | -0.0 | -0.0% | pass | 441.0 | -0.0% | pass |
+| 18 | 4 | Red | 366 | 365.7 | -0.3 | -0.1% | pass | 365.7 | -0.1% | pass |
+| **total** | 213 | | **18517** | **18516** | -1 | -0.0% | | **18516** | -0.0% | |
 
 ## Open items
 
@@ -82,44 +82,42 @@ Measured from the centre of the assigned tee polygon, through the golf=hole line
 16. Hole 6 (Blue): tee box w1017 assigned by the developer (tagged hole=6, tee_set=Blue in edited/course.geojson).
 17. Hole 6 (White): tee box w1018 assigned by the developer (tagged hole=6, tee_set=White in edited/course.geojson).
 18. Hole 6 (Red): tee box w1019 assigned by the developer (tagged hole=6, tee_set=Red in edited/course.geojson).
-19. Hole 6: two-tiered green; the pin is moved from the OSM pin (1300.0, 1335.0), which is on or near the step, to the middle of the upper tier (1310.5, 1331.9) (config green_tiers pin=upper_tier).
-20. Hole 7 (Blue): tee box w1020 assigned by the developer (tagged hole=7, tee_set=Blue in edited/course.geojson).
-21. Hole 7 (White): tee box w1021 assigned by the developer (tagged hole=7, tee_set=White in edited/course.geojson).
-22. Hole 7 (Red): tee box w1022 assigned by the developer (tagged hole=7, tee_set=Red in edited/course.geojson).
-23. Hole 8 (Blue): tee box w1023 assigned by the developer (tagged hole=8, tee_set=Blue in edited/course.geojson).
-24. Hole 8 (White): tee box w1024 assigned by the developer (tagged hole=8, tee_set=White in edited/course.geojson).
-25. Hole 8 (Red): tee box w1025 assigned by the developer (tagged hole=8, tee_set=Red in edited/course.geojson).
-26. Hole 9 (Blue): tee box w1026 assigned by the developer (tagged hole=9, tee_set=Blue in edited/course.geojson).
-27. Hole 9 (White): tee box w1027 assigned by the developer (tagged hole=9, tee_set=White in edited/course.geojson).
-28. Hole 9 (Red): tee box w1028 assigned by the developer (tagged hole=9, tee_set=Red in edited/course.geojson).
-29. Hole 10 (Blue): tee box w1029 assigned by the developer (tagged hole=10, tee_set=Blue in edited/course.geojson).
-30. Hole 10 (White): tee box w1030 assigned by the developer (tagged hole=10, tee_set=White in edited/course.geojson).
-31. Hole 10 (Red): tee box w1031 assigned by the developer (tagged hole=10, tee_set=Red in edited/course.geojson).
-32. Hole 11 (Blue): tee box w1032 assigned by the developer (tagged hole=11, tee_set=Blue in edited/course.geojson).
-33. Hole 11 (White): tee box w1033 assigned by the developer (tagged hole=11, tee_set=White in edited/course.geojson).
-34. Hole 11 (Red): tee box w1034 assigned by the developer (tagged hole=11, tee_set=Red in edited/course.geojson).
-35. Hole 12 (Blue): tee box w1035 assigned by the developer (tagged hole=12, tee_set=Blue in edited/course.geojson).
-36. Hole 12 (White): tee box w1036 assigned by the developer (tagged hole=12, tee_set=White in edited/course.geojson).
-37. Hole 12 (Red): tee box w1037 assigned by the developer (tagged hole=12, tee_set=Red in edited/course.geojson).
-38. Hole 13 (Blue): tee box w1038 assigned by the developer (tagged hole=13, tee_set=Blue in edited/course.geojson).
-39. Hole 13 (White): tee box w1039 assigned by the developer (tagged hole=13, tee_set=White in edited/course.geojson).
-40. Hole 13 (Red): tee box w1040 assigned by the developer (tagged hole=13, tee_set=Red in edited/course.geojson).
-41. Hole 14 (Blue): tee box w1041 assigned by the developer (tagged hole=14, tee_set=Blue in edited/course.geojson).
-42. Hole 14 (White): tee box w1042 assigned by the developer (tagged hole=14, tee_set=White in edited/course.geojson).
-43. Hole 14 (Red): tee box w1043 assigned by the developer (tagged hole=14, tee_set=Red in edited/course.geojson).
-44. Hole 15 (Blue): tee box w1044 assigned by the developer (tagged hole=15, tee_set=Blue in edited/course.geojson).
-45. Hole 15 (White): tee box w1045 assigned by the developer (tagged hole=15, tee_set=White in edited/course.geojson).
-46. Hole 15 (Red): tee box w1046 assigned by the developer (tagged hole=15, tee_set=Red in edited/course.geojson).
-47. Hole 15: two-tiered green; the pin is moved from the OSM pin (1450.0, 160.0), which is on or near the step, to the middle of the upper tier (1450.9, 150.1) (config green_tiers pin=upper_tier).
-48. Hole 16 (Blue): tee box w1047 assigned by the developer (tagged hole=16, tee_set=Blue in edited/course.geojson).
-49. Hole 16 (White): tee box w1048 assigned by the developer (tagged hole=16, tee_set=White in edited/course.geojson).
-50. Hole 16 (Red): tee box w1049 assigned by the developer (tagged hole=16, tee_set=Red in edited/course.geojson).
-51. Hole 17 (Blue): tee box w1050 assigned by the developer (tagged hole=17, tee_set=Blue in edited/course.geojson).
-52. Hole 17 (White): tee box w1051 assigned by the developer (tagged hole=17, tee_set=White in edited/course.geojson).
-53. Hole 17 (Red): tee box w1052 assigned by the developer (tagged hole=17, tee_set=Red in edited/course.geojson).
-54. Hole 18 (Blue): tee box w1053 assigned by the developer (tagged hole=18, tee_set=Blue in edited/course.geojson).
-55. Hole 18 (White): tee box w1054 assigned by the developer (tagged hole=18, tee_set=White in edited/course.geojson).
-56. Hole 18 (Red): tee box w1055 assigned by the developer (tagged hole=18, tee_set=Red in edited/course.geojson).
+19. Hole 7 (Blue): tee box w1020 assigned by the developer (tagged hole=7, tee_set=Blue in edited/course.geojson).
+20. Hole 7 (White): tee box w1021 assigned by the developer (tagged hole=7, tee_set=White in edited/course.geojson).
+21. Hole 7 (Red): tee box w1022 assigned by the developer (tagged hole=7, tee_set=Red in edited/course.geojson).
+22. Hole 8 (Blue): tee box w1023 assigned by the developer (tagged hole=8, tee_set=Blue in edited/course.geojson).
+23. Hole 8 (White): tee box w1024 assigned by the developer (tagged hole=8, tee_set=White in edited/course.geojson).
+24. Hole 8 (Red): tee box w1025 assigned by the developer (tagged hole=8, tee_set=Red in edited/course.geojson).
+25. Hole 9 (Blue): tee box w1026 assigned by the developer (tagged hole=9, tee_set=Blue in edited/course.geojson).
+26. Hole 9 (White): tee box w1027 assigned by the developer (tagged hole=9, tee_set=White in edited/course.geojson).
+27. Hole 9 (Red): tee box w1028 assigned by the developer (tagged hole=9, tee_set=Red in edited/course.geojson).
+28. Hole 10 (Blue): tee box w1029 assigned by the developer (tagged hole=10, tee_set=Blue in edited/course.geojson).
+29. Hole 10 (White): tee box w1030 assigned by the developer (tagged hole=10, tee_set=White in edited/course.geojson).
+30. Hole 10 (Red): tee box w1031 assigned by the developer (tagged hole=10, tee_set=Red in edited/course.geojson).
+31. Hole 11 (Blue): tee box w1032 assigned by the developer (tagged hole=11, tee_set=Blue in edited/course.geojson).
+32. Hole 11 (White): tee box w1033 assigned by the developer (tagged hole=11, tee_set=White in edited/course.geojson).
+33. Hole 11 (Red): tee box w1034 assigned by the developer (tagged hole=11, tee_set=Red in edited/course.geojson).
+34. Hole 12 (Blue): tee box w1035 assigned by the developer (tagged hole=12, tee_set=Blue in edited/course.geojson).
+35. Hole 12 (White): tee box w1036 assigned by the developer (tagged hole=12, tee_set=White in edited/course.geojson).
+36. Hole 12 (Red): tee box w1037 assigned by the developer (tagged hole=12, tee_set=Red in edited/course.geojson).
+37. Hole 13 (Blue): tee box w1038 assigned by the developer (tagged hole=13, tee_set=Blue in edited/course.geojson).
+38. Hole 13 (White): tee box w1039 assigned by the developer (tagged hole=13, tee_set=White in edited/course.geojson).
+39. Hole 13 (Red): tee box w1040 assigned by the developer (tagged hole=13, tee_set=Red in edited/course.geojson).
+40. Hole 14 (Blue): tee box w1041 assigned by the developer (tagged hole=14, tee_set=Blue in edited/course.geojson).
+41. Hole 14 (White): tee box w1042 assigned by the developer (tagged hole=14, tee_set=White in edited/course.geojson).
+42. Hole 14 (Red): tee box w1043 assigned by the developer (tagged hole=14, tee_set=Red in edited/course.geojson).
+43. Hole 15 (Blue): tee box w1044 assigned by the developer (tagged hole=15, tee_set=Blue in edited/course.geojson).
+44. Hole 15 (White): tee box w1045 assigned by the developer (tagged hole=15, tee_set=White in edited/course.geojson).
+45. Hole 15 (Red): tee box w1046 assigned by the developer (tagged hole=15, tee_set=Red in edited/course.geojson).
+46. Hole 16 (Blue): tee box w1047 assigned by the developer (tagged hole=16, tee_set=Blue in edited/course.geojson).
+47. Hole 16 (White): tee box w1048 assigned by the developer (tagged hole=16, tee_set=White in edited/course.geojson).
+48. Hole 16 (Red): tee box w1049 assigned by the developer (tagged hole=16, tee_set=Red in edited/course.geojson).
+49. Hole 17 (Blue): tee box w1050 assigned by the developer (tagged hole=17, tee_set=Blue in edited/course.geojson).
+50. Hole 17 (White): tee box w1051 assigned by the developer (tagged hole=17, tee_set=White in edited/course.geojson).
+51. Hole 17 (Red): tee box w1052 assigned by the developer (tagged hole=17, tee_set=Red in edited/course.geojson).
+52. Hole 18 (Blue): tee box w1053 assigned by the developer (tagged hole=18, tee_set=Blue in edited/course.geojson).
+53. Hole 18 (White): tee box w1054 assigned by the developer (tagged hole=18, tee_set=White in edited/course.geojson).
+54. Hole 18 (Red): tee box w1055 assigned by the developer (tagged hole=18, tee_set=Red in edited/course.geojson).
 
 ## Playability adjustments
 
@@ -127,58 +125,58 @@ Measured from the centre of the assigned tee polygon, through the golf=hole line
 
 ## Tree detection (made-up trees)
 
-- 10429 trees detected in the world extent (7042 inside the course), 4141 conifers / 6288 deciduous; median height 17.0 m, max 24.0 m.
-- Dropped: 0 tops on building footprints, 0 over the lake, 3 tiny crowns.
-- Dropped on playing surfaces (spec 5.4): 1 -> bunker w1152 (12.1 m)
-- OSM natural=tree points matched by a detected tree within 4 m: 0 of 0.
-- Conifer vs deciduous is inferred from crown shape only (no leaf-off imagery); see build/trees_preview.png.
+- 8869 trees detected in the world extent (5619 inside the course), 6121 conifers / 2748 deciduous; median height 17.0 m, max 24.0 m.
+- Dropped: 0 tops on building footprints, 0 over the lake, 1 tiny crowns.
+- Dropped on playing surfaces (spec 5.4): 0 -> 
+- OSM natural=tree points matched by a detected tree within 4 m: 6084 of 7839.
+- Conifer vs deciduous is inferred from crown shape only (no leaf-off imagery); see build/trees_preview.png. 2644 tree(s) typed from OSM leaf_type (tree_types_osm).
 
 # Green shaping checks
 
 | green | hole | fitted tilt % | used tilt % | bumps | max slope % | max slope within 3 m of pin % |
 |---|---|---|---|---|---|---|
-| w1075 | 1 | 2.0 | 2.0 | 2 | 4.6 | 1.5 |
-| w1076 | 2 | 1.8 | 1.8 | 1 | 2.8 | 1.5 |
-| w1077 | 3 | 2.4 | 2.4 | 0 | 3.6 | 1.5 |
-| w1078 | 4 | 1.6 | 1.6 | 2 | 2.3 | 1.5 |
-| w1079 | 5 | 1.4 | 1.4 | 2 | 2.6 | 1.4 |
-| w1080 | 6 | 1.5 | 1.5 | 0 | 31.2 | 1.5 |
-| w1081 | 7 | 1.8 | 1.8 | 2 | 4.2 | 1.5 |
-| w1082 | 8 | 1.6 | 1.6 | 2 | 2.9 | 1.5 |
-| w1083 | 9 | 1.9 | 1.9 | 1 | 3.0 | 1.5 |
-| w1084 | 10 | 2.6 | 2.6 | 0 | 3.9 | 1.5 |
-| w1085 | 11 | 1.1 | 1.1 | 1 | 2.1 | 1.1 |
-| w1086 | 12 | 2.0 | 2.0 | 2 | 4.0 | 1.5 |
-| w1087 | 13 | 1.8 | 1.8 | 1 | 2.8 | 1.5 |
-| w1088 | 14 | 1.2 | 1.2 | 2 | 2.4 | 1.2 |
-| w1089 | 15 | 1.4 | 1.4 | 0 | 34.7 | 1.4 |
-| w1090 | 16 | 1.5 | 1.5 | 2 | 2.1 | 1.5 |
-| w1091 | 17 | 1.5 | 1.5 | 1 | 2.3 | 1.5 |
-| w1092 | 18 | 2.0 | 2.0 | 2 | 3.6 | 1.5 |
+| w1082 | 1 | 1.9 | 1.9 | 1 | 7.5 | 1.8 |
+| w1083 | 2 | 2.0 | 2.0 | 1 | 6.4 | 1.8 |
+| w1084 | 3 | 2.4 | 2.4 | 0 | 3.6 | 1.5 |
+| w1085 | 4 | 1.6 | 1.6 | 1 | 6.7 | 1.5 |
+| w1086 | 5 | 1.4 | 1.4 | 2 | 2.6 | 1.4 |
+| w1087 | 6 | 1.2 | 1.2 | 0 | 11.9 | 1.2 |
+| w1088 | 7 | 1.8 | 1.8 | 2 | 2.9 | 1.5 |
+| w1089 | 8 | 1.6 | 1.6 | 4 | 6.5 | 1.5 |
+| w1090 | 9 | 2.1 | 2.1 | 1 | 3.2 | 1.5 |
+| w1091 | 10 | 2.6 | 2.6 | 0 | 4.0 | 1.5 |
+| w1092 | 11 | 2.1 | 2.1 | 1 | 4.3 | 1.5 |
+| w1093 | 12 | 1.5 | 1.5 | 11 | 7.9 | 1.8 |
+| w1094 | 13 | 2.0 | 2.0 | 1 | 7.2 | 1.9 |
+| w1095 | 14 | 1.4 | 1.4 | 2 | 2.5 | 1.4 |
+| w1096 | 15 | 1.0 | 1.0 | 0 | 10.4 | 1.0 |
+| w1097 | 16 | 1.5 | 1.5 | 2 | 2.8 | 1.5 |
+| w1098 | 17 | 1.6 | 1.6 | 3 | 6.4 | 1.7 |
+| w1099 | 18 | 2.0 | 2.0 | 4 | 6.6 | 1.8 |
 
-- Hole 6: two-tiered green (the Long: a two-tier green, the front tier 0.6 m below the back): step 0.60 m over 3.0 m across the line of play, upper tier at the back; measured 0.72 m between points 4 m either side. The max slope above is the step itself, by design.
-- Hole 15: two-tiered green (the Double Plateau: the left plateau 0.7 m below the right): step 0.70 m over 3.0 m along the line of play, upper tier on the right; measured 0.70 m between points 4 m either side. The max slope above is the step itself, by design.
+- Hole 6: 2 tier lines (config green_tiers): step 0.50 m over 7.0 m; step 0.50 m over 7.0 m. The max slope above is the steps, by design.
+- Hole 15: 2 tier lines (config green_tiers): step 0.45 m over 7.0 m; step 0.45 m over 7.0 m. The max slope above is the steps, by design.
 
 # OSM coverage audit
 
 | hole | par (OSM) | hole line | tee at line start | fairway | green | pin | bunkers <40 m | water <40 m |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 4 | yes | yes (3 near) | yes | yes | yes | 1 | 0 |
-| 2 | 5 | yes | yes (3 near) | yes | yes | yes | 7 | 0 |
-| 3 | 3 | yes | yes (3 near) | yes | yes | yes | 3 | 0 |
-| 4 | 4 | yes | yes (3 near) | yes | yes | yes | 6 | 0 |
-| 5 | 4 | yes | yes (3 near) | yes | yes | yes | 3 | 0 |
+| 2 | 5 | yes | yes (3 near) | yes | yes | yes | 4 | 1 |
+| 3 | 3 | yes | yes (3 near) | yes | yes | yes | 2 | 0 |
+| 4 | 4 | yes | yes (3 near) | yes | yes | yes | 8 | 0 |
+| 5 | 4 | yes | yes (3 near) | yes | yes | yes | 5 | 0 |
 | 6 | 3 | yes | yes (3 near) | yes | yes | yes | 3 | 0 |
-| 7 | 5 | yes | yes (2 near) | yes | yes | yes | 4 | 0 |
-| 8 | 4 | yes | yes (3 near) | yes | yes | yes | 7 | 0 |
-| 9 | 4 | yes | yes (3 near) | yes | yes | yes | 5 | 0 |
-| 10 | 4 | yes | yes (3 near) | yes | yes | yes | 2 | 0 |
-| 11 | 4 | yes | yes (3 near) | yes | yes | yes | 4 | 1 |
-| 12 | 3 | yes | yes (3 near) | - | yes | yes | 7 | 1 |
+| 7 | 5 | yes | yes (2 near) | yes | yes | yes | 5 | 0 |
+| 8 | 4 | yes | yes (3 near) | yes | yes | yes | 6 | 0 |
+| 9 | 4 | yes | yes (3 near) | yes | yes | yes | 4 | 0 |
+| 10 | 4 | yes | yes (2 near) | yes | yes | yes | 2 | 0 |
+| 11 | 4 | yes | yes (3 near) | yes | yes | yes | 6 | 1 |
+| 12 | 3 | yes | yes (3 near) | - | yes | yes | 5 | 2 |
 | 13 | 5 | yes | yes (2 near) | yes | yes | yes | 3 | 1 |
-| 14 | 4 | yes | yes (3 near) | yes | yes | yes | 4 | 0 |
+| 14 | 4 | yes | yes (3 near) | yes | yes | yes | 5 | 0 |
 | 15 | 4 | yes | yes (3 near) | yes | yes | yes | 5 | 0 |
-| 16 | 3 | yes | yes (3 near) | - | yes | yes | 4 | 1 |
+| 16 | 3 | yes | yes (3 near) | - | yes | yes | 2 | 1 |
 | 17 | 4 | yes | yes (3 near) | yes | yes | yes | 4 | 1 |
 | 18 | 4 | yes | yes (2 near) | yes | yes | yes | 6 | 1 |
 
@@ -207,5 +205,5 @@ Measured from the centre of the assigned tee polygon, through the golf=hole line
 
 - none
 
-Totals: 54 tees, 18 greens, 19 fairways, 61 bunkers, 2 water hazards, 18 pins, 0 cart paths, 0 OSM tree points.
+Totals: 54 tees, 18 greens, 26 fairways, 66 bunkers, 3 water hazards, 18 pins, 2 cart paths, 7839 OSM tree points.
 

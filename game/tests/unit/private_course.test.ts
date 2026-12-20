@@ -11,7 +11,7 @@ import { isListedEagle } from '../../src/save/eagleReport';
 import { Round } from '../../src/systems/game/round';
 import { Rng } from '../../src/systems/physics/rng';
 import { simulateShot } from '../../src/systems/physics/sim';
-import { SURF } from '../../src/systems/physics/surfaces';
+import { isWater, SURF } from '../../src/systems/physics/surfaces';
 import { COURSES_DIR, loadCourseFiles, meterFor, registry, robotRound, roundCfg } from './helpers';
 
 describe('private courses', () => {
@@ -164,8 +164,9 @@ describe('mysample1: the creek trees leave the way open', () => {
 });
 
 // Line of Charm (design chat, 2026-12-19) is an original eighteen after the classics, and its holes are
-// built round choices (docs/courses/line_of_charm.md). With a perfect strike in calm air, the choices
-// pay the way the design says: the bold line is shorter, the safe one costs something.
+// built round choices (docs/courses/line_of_charm.md). Reworked after an audit the same day: with a
+// perfect strike in calm air, the choices pay the way the design says, the hazards on the bold lines are
+// real, and the ground (banks, walls, the water's edge) moves a ball the way it should.
 describe('Line of Charm: the bold lines pay', () => {
   const course = loadCourseFiles('line_of_charm');
   const T = course.terrain;
@@ -178,55 +179,158 @@ describe('Line of Charm: the bold lines pay', () => {
     if (at) { r.ball = { x: at.x, y: at.y, teedUp: false }; r.refreshLie(); }
     return r;
   };
-  const hit = (r: Round, clubId: string, aim: number) => {
-    const sim = simulateShot(T, course.obstacles, r.plan(clubId, aim, meterFor(1, 0, false), 0, 1).spec, new Rng(3));
+  const hit = (r: Round, clubId: string, aim: number, power = 1) => {
+    const sim = simulateShot(T, course.obstacles, r.plan(clubId, aim, meterFor(power, 0, false), 0, 1).spec, new Rng(3));
     const g = r.hole.greenCenter;
     return { end: sim.end, surf: sim.restSurface, toGreen: Math.hypot(sim.end.x - g[0], sim.end.y - g[1]) };
   };
-  const towards = (r: Round, x: number, y: number) => Math.atan2(y - r.ball.y, x - r.ball.x);
-  const atGreen = (r: Round) => towards(r, r.hole.greenCenter[0], r.hole.greenCenter[1]);
+  const club = (id: string) => CLUBS.find((c) => c.id === id)!;
+  const bearing = (b: number) => (90 - b) * deg; // compass bearing to the game's aim
+  const atGreen = (r: Round) => Math.atan2(r.hole.greenCenter[1] - r.ball.y, r.hole.greenCenter[0] - r.ball.x);
 
-  it('18, the Cape: the more of the bay carried, the shorter the second; round it, the driver finds the corner bunker', () => {
-    const west = Math.PI; // the first leg runs due west; the bay is on the left
-    const safe = hit(start(18), 'dr', west);
-    expect(safe.surf).toBe(SURF.bunker);
-    const bold = [4, 8, 12].map((k) => hit(start(18), 'dr', west + k * deg));
-    for (const b of bold) expect(b.surf).toBe(SURF.fairway);
-    expect(bold[0].toGreen).toBeGreaterThan(bold[1].toGreen);
-    expect(bold[1].toGreen).toBeGreaterThan(bold[2].toGreen);
-    expect(bold[2].toGreen).toBeLessThan(safe.toGreen - 15);
+  it('18, the Cape: the more of the bay carried, the shorter the second; round it, the corner bunker; the default aim is in the middle', () => {
+    const safe = hit(start(18), 'dr', bearing(266));
+    expect(safe.surf).toBe(SURF.fairway);
+    expect(hit(start(18), 'dr', bearing(270)).surf).toBe(SURF.bunker);
+    const bold = hit(start(18), 'dr', bearing(252)); // a carry of about 208 m over the bay
+    expect(bold.surf).toBe(SURF.fairway);
+    expect(bold.toGreen).toBeLessThan(safe.toGreen - 15);
+    expect(hit(start(18), 'dr', bearing(246)).surf).not.toBe(SURF.fairway);
+    const r = start(18);
+    const aim = r.defaultAim(r.autoClub(), 1);
+    const b = (((90 - aim / deg) % 360) + 360) % 360;
+    expect(b).toBeGreaterThan(256);
+    expect(b).toBeLessThan(266);
+    expect(hit(r, r.autoClub().id, aim).surf).toBe(SURF.fairway);
   });
 
   it('2, the Cardinal: cutting the first corner over the waste gains 25 m or more', () => {
     const r = start(2);
-    const line = towards(r, 345, 910);
+    const line = r.defaultAim(club('dr'), 1);
     const straight = hit(r, 'dr', line);
-    const cut = hit(start(2), 'dr', line - 10 * deg);
+    const cut = hit(start(2), 'dr', line - 8 * deg); // further right runs through the fairway into the rough
     expect(cut.surf).toBe(SURF.fairway);
     expect(cut.toGreen).toBeLessThan(straight.toGreen - 25);
   });
 
-  it('5, Sahara: the driver carries the waste; a 3-wood at the green finds it; round it to the right stays dry', () => {
+  it('5, Sahara: the driver carries the gorse and the cross bunker; a 3-wood at the green finds the bunker; round it to the right stays dry', () => {
     const dr = hit(start(5), 'dr', atGreen(start(5)));
     expect(dr.surf).toBe(SURF.fairway);
     expect(dr.toGreen).toBeLessThan(80);
-    expect(hit(start(5), '3w', atGreen(start(5))).surf).toBe(SURF.waste);
-    expect(hit(start(5), '3w', atGreen(start(5)) - 10 * deg).surf).toBe(SURF.fairway);
+    expect(hit(start(5), '3w', atGreen(start(5))).surf).toBe(SURF.bunker);
+    expect(hit(start(5), '3w', atGreen(start(5)) - 9 * deg).surf).toBe(SURF.fairway);
   });
 
-  it("7: the game's drive stays short of Hell's Half Acre; from there a 7-iron carries it, a 9-iron doesn't", () => {
+  it("7, Hell's Half Acre: after the game's drive only a full 3-wood clears the gorse; a lay-up leaves 160-190 m", () => {
     const r = start(7);
-    const drive = hit(r, 'dr', r.defaultAim(CLUBS[0], 1));
+    const drive = hit(r, 'dr', r.defaultAim(club('dr'), 1));
     expect(drive.surf).toBe(SURF.fairway);
-    const club = (id: string) => CLUBS.find((c) => c.id === id)!;
-    const r7 = start(7, drive.end);
-    expect(hit(r7, '7i', r7.lineAim(club('7i'), 1)).surf).toBe(SURF.fairway);
-    const r9 = start(7, drive.end);
-    expect(hit(r9, '9i', r9.lineAim(club('9i'), 1)).surf).toBe(SURF.waste);
+    const from = (c: string, p = 1) => { const q = start(7, drive.end); return hit(q, c, q.lineAim(club(c), 1), p); };
+    expect(from('3w').surf).toBe(SURF.fairway);
+    expect(from('3w', 0.94).surf).toBe(SURF.gorse);
+    expect(from('5w').surf).toBe(SURF.gorse);
+    const layUp = from('pw');
+    expect(layUp.surf).toBe(SURF.fairway);
+    expect(layUp.toGreen).toBeGreaterThan(160);
+    expect(layUp.toGreen).toBeLessThan(190);
   });
 
-  it('3, the Redan: a 7-iron landed short of the middle runs on and stays; a 6-iron flown to the middle runs off', () => {
+  it('8, the Sand Cape: carrying the chain of bunkers leaves an approach 20 m shorter than the line down the fairway', () => {
+    const r = start(8);
+    const line = hit(r, 'dr', r.defaultAim(club('dr'), 1));
+    const over = hit(start(8), 'dr', bearing(295));
+    expect(line.surf).toBe(SURF.fairway);
+    expect(over.surf).toBe(SURF.fairway);
+    expect(over.toGreen).toBeLessThan(line.toGreen - 20);
+  });
+
+  it('11, the Road: the drive along the waste is 10 m nearer than the safe one on the left', () => {
+    const r = start(11);
+    const line = r.defaultAim(club('dr'), 1);
+    const right = hit(r, 'dr', line - 6 * deg);
+    const left = hit(start(11), 'dr', line + 6 * deg);
+    expect(right.surf).toBe(SURF.fairway);
+    expect(left.surf).toBe(SURF.fairway);
+    expect(right.toGreen).toBeLessThan(left.toGreen - 10);
+  });
+
+  it('3, the Redan: a 7-iron holds, or an 8-iron landed short and right runs on; a 6-iron flown to the middle runs off', () => {
     expect(hit(start(3), '7i', atGreen(start(3))).surf).toBe(SURF.green);
+    expect(hit(start(3), '8i', atGreen(start(3)) - 3 * 0.6 * deg).surf).toBe(SURF.green);
     expect(hit(start(3), '6i', atGreen(start(3))).surf).not.toBe(SURF.green);
+  });
+
+  it('13: the creek is 8-10 m in front of the green, and a pitch that comes up short rolls back into it', () => {
+    const h = course.json.holes[12];
+    const [gx, gy] = h.greenCenter;
+    const cl = h.tees.Blue.centerline;
+    const [px, py] = cl[cl.length - 2];
+    const L = Math.hypot(gx - px, gy - py), ux = (gx - px) / L, uy = (gy - py) / L;
+    let edge = 0;
+    while (T.surface(gx - ux * edge, gy - uy * edge) === SURF.green) edge += 0.25;
+    let w = edge;
+    while (!isWater(T.surface(gx - ux * w, gy - uy * w))) w += 0.25;
+    expect(w - edge).toBeGreaterThan(8);
+    expect(w - edge).toBeLessThan(10.5);
+    const at = { x: gx - ux * (edge + 90), y: gy - uy * (edge + 90) };
+    const short = simulateShot(T, course.obstacles, start(13, at).plan('sw', Math.atan2(gy - at.y, gx - at.x), meterFor(1, 0, false), 0, 1).spec, new Rng(3));
+    expect(short.inWater || isWater(short.restSurface)).toBe(true);
+  });
+
+  it('14, the Punchbowl: a ball released on the walls behind and beside the green runs down onto it', () => {
+    const h = course.json.holes[13];
+    const g = T.greens.find((m) => m.def.id === h.greenId)!;
+    const [cx, cy] = h.greenCenter;
+    const cl = h.tees.Blue.centerline;
+    const [px, py] = cl[cl.length - 2];
+    const front = Math.atan2(py - cy, px - cx); // the mouth, open to the approach
+    let ok = 0, tot = 0;
+    for (let k = 0; k < 16; k++) {
+      const th = (k * Math.PI) / 8;
+      if (Math.abs(Math.atan2(Math.sin(th - front), Math.cos(th - front))) < 50 * deg) continue;
+      const ux = Math.cos(th), uy = Math.sin(th);
+      let re = 0;
+      while (g.poly.contains(cx + ux * re, cy + uy * re)) re += 0.25;
+      for (const dg of [2, 4, 6]) {
+        const x = cx + ux * (re + dg), y = cy + uy * (re + dg);
+        if (T.surface(x, y) === SURF.bunker) continue;
+        const sim = simulateShot(T, null, { x, y, z: T.z(x, y), aim: Math.atan2(cy - y, cx - x), rollSpeed: 0.02, pin: null }, new Rng(1));
+        tot++;
+        if (sim.restSurface === SURF.green) ok++;
+      }
+    }
+    expect(tot).toBeGreaterThan(25);
+    expect(ok / tot).toBeGreaterThan(0.9);
+  });
+
+  it('12 and the water: the creek 90-105 m from the Blue tee; no step at the water\'s edge; no tee crowding a green', () => {
+    const h = course.json.holes[11];
+    const [tx, ty] = h.tees.Blue.centerline[0];
+    const [gx, gy] = h.greenCenter;
+    const L = Math.hypot(gx - tx, gy - ty), ux = (gx - tx) / L, uy = (gy - ty) / L;
+    let a = 0;
+    while (!isWater(T.surface(tx + ux * a, ty + uy * a)) && a < L) a += 0.25;
+    expect(a).toBeGreaterThan(90);
+    expect(a).toBeLessThan(105);
+    // the ground beside the lake and the creek: hardly a metre of it steeper than 40 %
+    let steep = 0, near = 0;
+    for (let y = 2; y < T.height - 2; y += 2) {
+      for (let x = 2; x < T.width - 2; x += 2) {
+        if (isWater(T.surface(x, y))) continue;
+        let wet = false;
+        for (let d = 2; d <= 6 && !wet; d += 2) wet = [[d, 0], [-d, 0], [0, d], [0, -d]].some(([dx, dy]) => isWater(T.surface(x + dx, y + dy)));
+        if (!wet) continue;
+        near++;
+        if (Math.hypot(T.z(x + 0.5, y) - T.z(x - 0.5, y), T.z(x, y + 0.5) - T.z(x, y - 0.5)) > 0.4) steep++;
+      }
+    }
+    expect(near).toBeGreaterThan(1000);
+    expect(steep / near).toBeLessThan(0.01);
+    for (const hole of course.json.holes) {
+      for (const t of Object.values(hole.tees)) {
+        const [x, y] = t.centerline[0];
+        for (const gm of T.greens) if (gm.def.id !== hole.greenId) expect(gm.poly.contains(x, y) ? 0 : gm.poly.edgeDistance(x, y)).toBeGreaterThan(24);
+      }
+    }
   });
 });

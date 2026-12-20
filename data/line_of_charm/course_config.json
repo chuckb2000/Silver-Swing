@@ -4,7 +4,7 @@
   "location": "designed for the game (made up; no real place)",
   "state": "--",
   "architects": "Claude, an original design for the developer (2026-12-19), after MacKenzie, Macdonald, Thomas, Behr, Crump and Flynn",
-  "theme": "pasatiempo",
+  "theme": "line_of_charm",
   "epsg": 32610,
   "private": true,
   "osm_sources": [
@@ -35,21 +35,21 @@
       "playable": true,
       "rating": 0,
       "slope": 0,
-      "total_yd": 6723
+      "total_yd": 6811
     },
     {
       "name": "White",
       "playable": true,
       "rating": 0,
       "slope": 0,
-      "total_yd": 6268
+      "total_yd": 6328
     },
     {
       "name": "Red",
       "playable": true,
       "rating": 0,
       "slope": 0,
-      "total_yd": 5344
+      "total_yd": 5378
     }
   ],
   "default_tee": "Blue",
@@ -59,58 +59,391 @@
   "waste_sand": true,
   "green_tilt": [
     {
+      "hole": 1,
+      "max_tilt": 0.022,
+      "min_tilt": 0.018,
+      "note": "Handshake: 2.0 % (design.py)",
+      "bumps": 0
+    },
+    {
+      "hole": 2,
+      "max_tilt": 0.02,
+      "min_tilt": 0.016,
+      "note": "Cardinal: 1.8 % (design.py)",
+      "bumps": 0
+    },
+    {
       "hole": 3,
-      "max_tilt": 0.024,
+      "max_tilt": 0.026,
       "min_tilt": 0.022,
-      "bumps": 0,
-      "note": "the Redan: the green falls to the back left at 2.4 %"
+      "note": "Redan: 2.4 % (design.py)",
+      "bumps": 0
+    },
+    {
+      "hole": 4,
+      "max_tilt": 0.018,
+      "min_tilt": 0.014,
+      "note": "The Nose: 1.6 % (design.py)",
+      "bumps": 0
     },
     {
       "hole": 5,
-      "bumps": 2,
-      "note": "the Sahara's small crowned green: two undulations",
-      "max_tilt": 0.025
+      "max_tilt": 0.016,
+      "min_tilt": 0.012,
+      "note": "Sahara: 1.4 % (design.py)",
+      "bumps": 2
+    },
+    {
+      "hole": 6,
+      "max_tilt": 0.014,
+      "min_tilt": 0.01,
+      "note": "Biarritz: 1.2 % (design.py)",
+      "bumps": 0
+    },
+    {
+      "hole": 7,
+      "max_tilt": 0.02,
+      "min_tilt": 0.016,
+      "note": "Hell's Half Acre: 1.8 % (design.py)"
+    },
+    {
+      "hole": 8,
+      "max_tilt": 0.018,
+      "min_tilt": 0.014,
+      "note": "Sand Cape: 1.6 % (design.py)",
+      "bumps": 0
+    },
+    {
+      "hole": 9,
+      "max_tilt": 0.024,
+      "min_tilt": 0.02,
+      "note": "Charm: 2.2 % (design.py)"
     },
     {
       "hole": 10,
-      "max_tilt": 0.027,
+      "max_tilt": 0.028,
       "min_tilt": 0.024,
-      "bumps": 0,
-      "note": "the Eden: back to front, the slope is the green's defence"
+      "note": "Lone Oak: 2.6 % (design.py)",
+      "bumps": 0
+    },
+    {
+      "hole": 11,
+      "max_tilt": 0.022,
+      "min_tilt": 0.018,
+      "note": "Road: 2.0 % (design.py)"
     },
     {
       "hole": 12,
-      "bumps": 2,
-      "note": "the Short: a small green with movement in it",
-      "max_tilt": 0.025
+      "max_tilt": 0.017,
+      "min_tilt": 0.013,
+      "note": "Short: 1.5 % (design.py)",
+      "bumps": 0
+    },
+    {
+      "hole": 13,
+      "max_tilt": 0.02,
+      "min_tilt": 0.016,
+      "note": "The Creek: 1.8 % (design.py)",
+      "bumps": 0
+    },
+    {
+      "hole": 14,
+      "max_tilt": 0.014,
+      "min_tilt": 0.01,
+      "note": "Punchbowl: 1.2 % (design.py)"
+    },
+    {
+      "hole": 15,
+      "max_tilt": 0.012,
+      "min_tilt": 0.008,
+      "note": "Double Plateau: 1.0 % (design.py)",
+      "bumps": 0
     },
     {
       "hole": 16,
-      "max_tilt": 0.02,
-      "note": "the Heroic: a gentle fall towards the lake"
+      "max_tilt": 0.017,
+      "min_tilt": 0.013,
+      "note": "Heroic: 1.5 % (design.py)"
+    },
+    {
+      "hole": 17,
+      "max_tilt": 0.018,
+      "min_tilt": 0.014,
+      "note": "Leven: 1.6 % (design.py)",
+      "bumps": 0
+    },
+    {
+      "hole": 18,
+      "max_tilt": 0.022,
+      "min_tilt": 0.018,
+      "note": "Cape: 2.0 % (design.py)",
+      "bumps": 0
     }
   ],
   "green_tiers": [
     {
       "hole": 6,
-      "drop_m": 0.6,
-      "width_m": 3.0,
-      "low_side": "front",
-      "line_frac": 0.45,
-      "pin": "upper_tier",
-      "note": "the Long: a two-tier green, the front tier 0.6 m below the back"
+      "x": 1294.664,
+      "y": 1336.334,
+      "nx": -0.97014,
+      "ny": 0.24254,
+      "drop_m": 0.5,
+      "width_m": 7.0,
+      "note": "Biarritz: a step of 0.5 m over 7.0 m (design.py)"
+    },
+    {
+      "hole": 6,
+      "x": 1305.336,
+      "y": 1333.666,
+      "nx": 0.97014,
+      "ny": -0.24254,
+      "drop_m": 0.5,
+      "width_m": 7.0,
+      "note": "Biarritz: a step of 0.5 m over 7.0 m (design.py)"
     },
     {
       "hole": 15,
-      "drop_m": 0.7,
-      "width_m": 3.0,
-      "low_side": "left",
-      "pin": "upper_tier",
-      "note": "the Double Plateau: the left plateau 0.7 m below the right"
+      "x": 1445.425,
+      "y": 163.327,
+      "nx": -0.80874,
+      "ny": 0.58817,
+      "drop_m": 0.45,
+      "width_m": 7.0,
+      "note": "Double Plateau: a step of 0.45 m over 7.0 m (design.py)"
+    },
+    {
+      "hole": 15,
+      "x": 1454.575,
+      "y": 156.673,
+      "nx": 0.80874,
+      "ny": -0.58817,
+      "drop_m": 0.45,
+      "width_m": 7.0,
+      "note": "Double Plateau: a step of 0.45 m over 7.0 m (design.py)"
     }
   ],
   "attribution": [
     "Course designed for the game by Claude (no real place)"
   ],
-  "notes": "A private course (2026-12-19): not on the course list, opened with a code in bonus mode, never on a leaderboard (s10 `private`; DECISIONS.md \"A private course from a drawing\", \"Line of Charm\"). The design and its reasons are design.py and docs/courses/line_of_charm.md."
+  "notes": "A private course (2026-12-19): not on the course list, opened with a code in bonus mode, never on a leaderboard (s10 `private`; DECISIONS.md \"A private course from a drawing\", \"Line of Charm\"). The design and its reasons are design.py and docs/courses/line_of_charm.md.",
+  "wind_mph": {
+    "minMph": 2,
+    "maxMph": 12
+  },
+  "gorse": {
+    "ground": "gorse",
+    "extra_areas": "raw/gorse.geojson",
+    "spacing_m": 3.0,
+    "r_min_m": 1.3,
+    "r_max_m": 2.1,
+    "h_default_m": 1.8,
+    "note": "gorse thickets on the heath and in the waste (design.py, make_line_of_charm.py)"
+  },
+  "green_bumps": [
+    {
+      "hole": 1,
+      "bumps": [
+        {
+          "x": 488.674,
+          "y": 825.778,
+          "a": -0.26,
+          "s": 2.8
+        }
+      ],
+      "note": "Handshake: designed rolls (design.py)"
+    },
+    {
+      "hole": 2,
+      "bumps": [
+        {
+          "x": 224.351,
+          "y": 1210.93,
+          "a": -0.24,
+          "s": 2.8
+        }
+      ],
+      "note": "Cardinal: designed rolls (design.py)"
+    },
+    {
+      "hole": 4,
+      "bumps": [
+        {
+          "x": 880.377,
+          "y": 1078.856,
+          "a": -0.22,
+          "s": 2.6
+        }
+      ],
+      "note": "The Nose: designed rolls (design.py)"
+    },
+    {
+      "hole": 8,
+      "bumps": [
+        {
+          "x": 1055.642,
+          "y": 949.373,
+          "a": 0.2,
+          "s": 2.6
+        },
+        {
+          "x": 1055.386,
+          "y": 955.388,
+          "a": 0.2,
+          "s": 2.6
+        },
+        {
+          "x": 1055.13,
+          "y": 961.403,
+          "a": 0.2,
+          "s": 2.6
+        },
+        {
+          "x": 1054.874,
+          "y": 967.419,
+          "a": 0.2,
+          "s": 2.6
+        }
+      ],
+      "note": "Sand Cape: designed rolls (design.py)"
+    },
+    {
+      "hole": 12,
+      "bumps": [
+        {
+          "x": 240.366,
+          "y": 296.773,
+          "a": 0.13,
+          "s": 1.6
+        },
+        {
+          "x": 238.751,
+          "y": 294.209,
+          "a": 0.13,
+          "s": 1.6
+        },
+        {
+          "x": 236.204,
+          "y": 292.568,
+          "a": 0.13,
+          "s": 1.6
+        },
+        {
+          "x": 233.202,
+          "y": 292.157,
+          "a": 0.13,
+          "s": 1.6
+        },
+        {
+          "x": 230.307,
+          "y": 293.053,
+          "a": 0.13,
+          "s": 1.6
+        },
+        {
+          "x": 228.063,
+          "y": 295.089,
+          "a": 0.13,
+          "s": 1.6
+        },
+        {
+          "x": 226.888,
+          "y": 297.882,
+          "a": 0.13,
+          "s": 1.6
+        },
+        {
+          "x": 227.005,
+          "y": 300.91,
+          "a": 0.13,
+          "s": 1.6
+        },
+        {
+          "x": 228.39,
+          "y": 303.605,
+          "a": 0.13,
+          "s": 1.6
+        },
+        {
+          "x": 230.785,
+          "y": 305.462,
+          "a": 0.13,
+          "s": 1.6
+        },
+        {
+          "x": 233.739,
+          "y": 306.133,
+          "a": 0.13,
+          "s": 1.6
+        }
+      ],
+      "note": "Short: designed rolls (design.py)"
+    },
+    {
+      "hole": 13,
+      "bumps": [
+        {
+          "x": 718.425,
+          "y": 187.142,
+          "a": -0.24,
+          "s": 2.8
+        }
+      ],
+      "note": "The Creek: designed rolls (design.py)"
+    },
+    {
+      "hole": 17,
+      "bumps": [
+        {
+          "x": 1396.587,
+          "y": 699.933,
+          "a": 0.2,
+          "s": 2.5
+        },
+        {
+          "x": 1402.323,
+          "y": 701.763,
+          "a": 0.2,
+          "s": 2.5
+        },
+        {
+          "x": 1407.677,
+          "y": 704.517,
+          "a": 0.2,
+          "s": 2.5
+        }
+      ],
+      "note": "Leven: designed rolls (design.py)"
+    },
+    {
+      "hole": 18,
+      "bumps": [
+        {
+          "x": 980.218,
+          "y": 611.373,
+          "a": 0.2,
+          "s": 2.8
+        },
+        {
+          "x": 976.772,
+          "y": 617.466,
+          "a": 0.2,
+          "s": 2.8
+        },
+        {
+          "x": 973.326,
+          "y": 623.56,
+          "a": 0.2,
+          "s": 2.8
+        },
+        {
+          "x": 969.881,
+          "y": 629.653,
+          "a": 0.2,
+          "s": 2.8
+        }
+      ],
+      "note": "Cape: designed rolls (design.py)"
+    }
+  ],
+  "tree_types_osm": true
 }
