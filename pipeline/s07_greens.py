@@ -36,6 +36,11 @@ def tier_for(spec, hole, green_c, tee, poly=None):
     with `line_frac` (and the green polygon) it sits that fraction of the green's
     depth from the low edge (Langston 13: a small front tier), else through the
     centre. `drop_m` between the tiers; `width_m` of the step."""
+    if "nx" in spec:
+        # an explicit tier line (x, y on it, unit normal nx, ny towards the upper side): a course that
+        # designs its greens (Line of Charm: a swale or two plateaus are two lines)
+        return {"x": rnd(float(spec["x"]), 3), "y": rnd(float(spec["y"]), 3), "nx": rnd(float(spec["nx"]), 5),
+                "ny": rnd(float(spec["ny"]), 5), "w": float(spec.get("width_m", 4.0)), "h": float(spec["drop_m"])}
     pts = hole["tees"][tee]["centerline"]
     (ax, ay), (bx, by) = pts[-2], pts[-1]
     L = math.hypot(bx - ax, by - ay)
@@ -75,7 +80,14 @@ def upper_tier_pin(tier, poly, margin):
 def main():
     name = course_name_from_argv()
     cfg = load_config(name)
-    tiers_cfg = {int(t["hole"]): t for t in cfg.get("green_tiers", [])}
+    # one entry per hole as a rule; a course may give a hole several (each a tier line)
+    tiers_all: dict[int, list] = {}
+    for t in cfg.get("green_tiers", []):
+        tiers_all.setdefault(int(t["hole"]), []).append(t)
+    tiers_cfg = {h: ts[0] for h, ts in tiers_all.items()}
+    # optional: designed undulations (green_bumps: {"hole", "bumps": [{x, y, a, s}]}) in place of the
+    # random ones (Line of Charm: ridges, hollows, a horseshoe)
+    bumps_cfg = {int(b["hole"]): b["bumps"] for b in cfg.get("green_bumps", [])}
     # optional: a green the course knows to be steeper than the usual cap (Waverley 11, developer 2026-10-19)
     tilt_cfg = {int(t["hole"]): t for t in cfg.get("green_tilt", [])}
     bdir = build_dir(name)
@@ -118,11 +130,15 @@ def main():
         bumps = []
         inner = poly.buffer(-2.0)
         nb = 1 + int(rng.random() < 0.6)
-        tiers = [tier_for(tiers_cfg[hole_no], hole_by_no[hole_no], c, cfg["default_tee"], poly)] if hole_no in tiers_cfg else []
+        tiers = [tier_for(t, hole_by_no[hole_no], c, cfg["default_tee"], poly) for t in tiers_all.get(hole_no, [])]
         if tiers:
             nb = 0  # the tier is this green's feature; no random undulations on top of it
         if hole_no in tilt_cfg and "bumps" in tilt_cfg[hole_no]:
             nb = int(tilt_cfg[hole_no]["bumps"])  # the slope is this green's feature
+        if hole_no in bumps_cfg:
+            bumps = [{"x": rnd(float(b["x"])), "y": rnd(float(b["y"])), "a": rnd(float(b["a"]), 4), "s": rnd(float(b["s"]), 2)}
+                     for b in bumps_cfg[hole_no]]
+            nb = 0
         tries = 0
         while len(bumps) < nb and tries < 200 and not inner.is_empty:
             tries += 1
@@ -150,8 +166,9 @@ def main():
             zp = gm.model(pin[0], pin[1])
             f = min(used, 0.015)
             fx, fy = (gx / used * f, gy / used * f) if used > 0 else (0.0, 0.0)
-            # on a tiered green the flat zone blends out within 1 m, so it doesn't level the step
-            r1 = PIN_R0 + 1.0 if tiers else PIN_R1
+            # on a tiered green the flat zone blends out within 1 m, so it doesn't level the step (nor a
+            # green's designed rolls: green_bumps)
+            r1 = PIN_R0 + 1.0 if (tiers or hole_no in bumps_cfg) else PIN_R1
             d["pinFlat"] = {"px": pin[0], "py": pin[1], "r0": PIN_R0, "r1": r1, "zp": rnd(zp, 4), "fx": rnd(fx, 5), "fy": rnd(fy, 5)}
         gm = GreenModel(d)
         # checks
@@ -162,7 +179,10 @@ def main():
         d["check"] = {"max_slope_pct": rnd(s_all * 100, 2), "max_pin_slope_pct": rnd(s_pin * 100, 2), "fitted_tilt_pct": rnd(tilt * 100, 2)}
         models.append(d)
         report.append(f"| {row.osm} | {label.get(row.osm, hole_no) or 'practice'} | {tilt * 100:.1f} | {used * 100:.1f} | {len(bumps)} | {s_all * 100:.1f} | {s_pin * 100:.1f} |")
-        if tiers:
+        if tiers and len(tiers) > 1:
+            notes.append(f"- Hole {hole_no}: {len(tiers)} tier lines (config green_tiers): "
+                         + "; ".join(f"step {t['h']:.2f} m over {t['w']:.1f} m" for t in tiers) + ". The max slope above is the steps, by design.")
+        elif tiers:
             tr = tiers[0]
             mx, my = (c.x, c.y) if tiers_cfg[hole_no].get("low_side", "left") in ("left", "right") else (tr["x"], tr["y"])
             hi = gm.shaped(mx + 4 * tr["nx"], my + 4 * tr["ny"]) - gm.shaped(mx - 4 * tr["nx"], my - 4 * tr["ny"])

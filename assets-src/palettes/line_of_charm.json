@@ -1,0 +1,55 @@
+{
+  "name": "Line of Charm (a made-up heath and lakeside: Monterey-type pines and oaks, white sand, gorse)",
+  "note": "Course theme palette for Line of Charm, the private course designed for the game (data/line_of_charm). The colours and trees are Pasatiempo's (assets-src/palettes/pasatiempo.json: pines and oaks, bright white sand, an olive rough); the bushes are gorse (assets-src/trees_bandon_dunes.py gorse_bush), for the thickets on the heath and in the waste (course_config gorse). Shadows are a 35% black overlay.",
+  "colors": {
+    "G0": "#1b2a17",
+    "G1": "#27391c",
+    "G2": "#344c24",
+    "G3": "#46702f",
+    "G4": "#518937",
+    "G5": "#5f9a3e",
+    "G6": "#6eaa46",
+    "G7": "#80ba50",
+    "G8": "#8fca5f",
+    "G9": "#b5df8a",
+    "L0": "#9a8248",
+    "L1": "#b39b5b",
+    "L2": "#cbb472",
+    "S0": "#bdb8aa",
+    "S1": "#e9e6dc",
+    "S2": "#fbfaf4",
+    "W0": "#22382f",
+    "W1": "#30493f",
+    "W2": "#6b877b",
+    "K0": "#26272d",
+    "K1": "#53545c",
+    "K2": "#7a7b83",
+    "K3": "#b3aa97",
+    "K4": "#d9d1bf",
+    "B0": "#46301f",
+    "B1": "#6d4a31",
+    "B2": "#8c5a40",
+    "R0": "#5a5550",
+    "WH": "#f6f6f2",
+    "F0": "#4a6630",
+    "F1": "#587a38",
+    "F2": "#688c41"
+  },
+  "lut": {
+    "rough": [
+      "F0",
+      "F1",
+      "F2",
+      "F2"
+    ]
+  },
+  "minimap": {
+    "ob": "#b39b5b",
+    "rough": "#587a38"
+  },
+  "trees": {
+    "conifer": "trees_pasatiempo:conifer",
+    "deciduous": "trees_pasatiempo:deciduous",
+    "shrub": "trees_bandon_dunes:gorse_bush"
+  }
+}

@@ -17,6 +17,8 @@ export interface PrivateCourse {
 export const PRIVATE_COURSES: PrivateCourse[] = [
   // the developer's drawing of an eight-hole course (data/mysample1)
   { id: 'mysample1', name: 'mysample1', holes: 8, par: 30, code: 0x5488dd89 },
+  // an original 18 holes designed for the developer after the classics (data/line_of_charm)
+  { id: 'line_of_charm', name: 'Line of Charm', holes: 18, par: 71, code: 0x5fa96950 },
 ];
 
 /** A typed code, tidied: no spaces, lower case. */

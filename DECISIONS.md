@@ -1867,3 +1867,71 @@ mysample1.md) is built through the normal pipeline from the traced drawing; cour
 - `course_play.test.ts` runs the every-course checks on private courses too;
   `private_course.test.ts` and `tests/e2e/private_course.spec.ts` cover the code, the course and the
   summary (nothing kept, nothing sent).
+
+## Line of Charm, an original course (developer, 2026-12-19)
+
+The developer: "I want you to design a course for me as a private course like the course I
+designed (requires a code). I want you to study great golf architecture, the best courses in
+America, and what makes them great. Read literature on golf course design ... then come up with
+your own golf course design, fulfilling what you learned in your study." Line of Charm
+(docs/courses/line_of_charm.md) is the result: an original 18 on a made-up property, par 71,
+6,723 yd from the Blue tees as first built (6,811 after the rework below), private like mysample1 (code "charm"; nothing on a board).
+
+- **Built like the practice ground and mysample1:** `data/line_of_charm/design.py` is the whole
+  design (routing, per-hole lines, tees, fairway widths, bunkers, waste, greens and features, each
+  hole's idea and the course it comes from); `make_line_of_charm.py` makes the raw inputs (an
+  Overpass-style GeoJSON, a made-up DTM and CHM, the card) and the normal pipeline builds it. No new
+  pipeline keys or code; theme `pasatiempo`.
+- **The design follows the study:** strategy over penalty (every hazard has a way round; the bold
+  line, Max Behr's "line of charm", is shorter or opens the green), MacKenzie's principles (two
+  loops of nine from the clubhouse, four par 3s of different lengths, two or three drive-and-pitch
+  holes, heroic carries with an alternative), Macdonald and Raynor's ideal holes where they fit
+  (Redan, Principal's Nose, Sahara, Road, Short, Punchbowl, Double Plateau, Leven, Cape), Jones's
+  par 5s reachable by two excellent shots, a drivable par 4 after Thomas's 10th at Riviera.
+- **Tuned in the game's physics, not on paper:** each hole's choice was played with perfect
+  strikes in calm air and the design changed until it worked. The 18th's lake became a bay on the
+  inside of the dogleg, with its shore on a diagonal and a corner bunker for the safe driver (the
+  first version was a dogleg past the lake's tip, where carrying more water gained nothing); the
+  ground round the bay was lowered and its bank kept short so a drive that clears the water
+  stays up. Hell's Half Acre on 7 was moved past the reach of a driver. The Redan's tilt is 2.4 %
+  (2.8 % gave nothing more and made putting harder). `private_course.test.ts` "Line of Charm: the
+  bold lines pay" keeps these choices (18, 2, 5, 7, 3).
+- **Trees** are kept off every line of play, approach and green surround, with one exception on
+  purpose: the oak on the inside of 10's corner, which stymi
+
+## Line of Charm, reworked after an audit (developer, 2026-12-19)
+
+The developer had Line of Charm audited (an architectural and gameplay audit, 46 pages: 60 out of
+100; strong craft, weak strategy and greens) and asked: "Please review this audit and make the
+suggested changes. Please also complete a holistic review based on it and figure out what things
+you should change and make those changes as well." docs/courses/line_of_charm.md "The audit and the
+rework" lists every item; the decisions behind them:
+
+- **The ground has to move the ball in the game's physics, not on paper.** A ball at rest on
+  fairway grass only starts to roll on a slope over 20 % (rolling 5/7 g sin against 1.4 m/s2), and a
+  rolling one slows on anything less. So the Punchbowl's walls rise at 27 % for 6.5 m before rounding
+  over, the falls behind 11, left of 2 and in front of 13 are a steady 22 %, and the old blends that
+  flattened the tops of those shapes were replaced by blends outside them. `private_course.test.ts`
+  releases balls on the bowl's walls and pitches one short of 13's green to check.
+- **Hazards are priced by what they cost in the game.** Waste sand costs little (a general-area lie),
+  so the in-play part of each waste got gorse (a hack out) and the Sahara a cross bunker; Hell's
+  Half Acre is gorse from 395 to 455 m, so after the game's drive only a full 3-wood clears it.
+- **Water is level and never above the land beside it.** The creek's water is set last, at its bed
+  but below the lowest land within 4 m, and both the creek and the lake have banks of 22 % at most
+  (the old channel was a trench with a 1.4 m step at its edge, and the 13th's green surround had left
+  a hollow below the creek's water). The 16th green is set low by the lake (`level`).
+- **Not done:** White as the default tee (the standing rule is the longest set); a rough lie for a
+  ball on a tee box (another hole's teeing area is general area; the crowding tees were moved
+  instead); the 18th green within 50 m of the clubhouse (it would pull the clubhouse away from the
+  1st tee and the 9th green, or crowd the 10th tee); a permanent strategy test with realistic misses
+  (about five minutes a hole here; the developer asked to skip the remaining runs).
+- **Game-wide items are a separate branch,** `design/par3-club`: the club the game suggests off a
+  par 3's tee, and a pin rule (DECISIONS.md "The par-3 club holds; no cup by a tier"), so the course
+  works with or without them.
+- **Keys:** the generator's design keys are this course's own (green `shape: "square"`, `pin`,
+  `tiers`, `bumps`, `nb`, `level`, `fall`; hole `short`, `gorse`, `trees`, `blobs`), and the pines
+  are written as OSM tree points with `leaf_type` so s05 types them as conifers (`tree_types_osm`).
+  One pipeline change, optional keys only: s07 takes explicit tier lines, several per hole, and
+  `green_bumps` (designed rolls); other courses are pinned and unchanged.
+es an approach from the right at
+  165-180 m.
